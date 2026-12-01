@@ -326,21 +326,20 @@ bash ./runtime/main-python -B -m unittest discover -s tests -v
 bash ./runtime/main-python -B tests/integration_six_mount.py
 ```
 
-### Git 与 Monorepo
+### 本地 Git
 
-远端仓库为 `robotic-control`，本机仓库根目录是 `CODE`，本工程作为其 `deburring_re/` 子目录管理。代码、配置、结果和启动脚本的本机路径不变；其他本机 `CODE` 子目录目前未自动纳入提交。运行命令仍在 `CODE/deburring_re` 执行。
+本机 Git 根目录是 `CODE/deburring_re`，版本跟踪从本工程的 `src/`、`config/` 等目录开始。运行命令和本地提交均在该目录执行。
 
-后续提交本工程修改时，在仓库根目录执行：
+本地提交修改：
 
 ```bash
-cd ~/Desktop/Work/CODE
-git add deburring_re
+cd ~/Desktop/Work/CODE/deburring_re
+git add .
 git diff --cached --stat
 git commit -m "描述本次修改"
-git push
 ```
 
-`deburring_re/.gitignore` 继续排除分析结果、缓存、运行环境和可重建的 RM4D 地图。新模块准备好后，按目录显式添加到仓库。
+`.gitignore` 继续排除分析结果、缓存、运行环境和可重建的 RM4D 地图。
 
 文档索引：
 
