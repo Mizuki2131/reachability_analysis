@@ -1,0 +1,84 @@
+# 全域六方向共用20000位姿上限；initial_limits_ach_mm/guard_limits_ach_mm 为旧搜索兼容参数，本模式不使用。
+# 实际域按目标与URDF几何上界自动推导，先完整粗扫六方向，再100/50mm细化。
+schema_version: 2
+scene_config: config/scene_no_wall_mounts.yaml
+tool_config: config/tool.yaml
+planning_config: config/trim_plan.yaml
+mode_config: config/trim_pipeline_simulate.yaml
+robot_model: project_urdf
+output_root: Output
+phi_python_workspace: CODE/deburring_re/runtime/phi-python
+phi_request_timeout_s: 30.0
+cache_max_bytes: 268435456
+search:
+  initial_limits_ach_mm:
+  - - -300
+    - 300
+  - - -300
+    - 300
+  - - -200
+    - 200
+  step_ach_mm:
+  - 50
+  - 100
+  - 100
+  refinement_steps_ach_mm:
+  - - 50
+    - 50
+    - 50
+  refinement_center_limit: 12
+  guard_limits_ach_mm:
+  - - -1500
+    - 1500
+  - - -1500
+    - 1500
+  - - -1000
+    - 1000
+  max_query_positions: 20000
+  relative_validation_limit: null
+  seven_base_limit: 3
+  inverse_seed_count: 16
+  full_plan_timeout_s: 300.0
+  required_region_scope: perception_valid_regions
+  baseline_candidate_policy: all_passed_or_more_regions_than_origin
+rm4d:
+  path: model/a12_rm4d_v2.npz
+  sample_count: 2000000
+  batch_size: 2000
+  resolution_mm: 50
+  angle_resolution_deg: 5
+  xy_limits_mm:
+  - -1800
+  - 1800
+  z_limits_mm:
+  - -1800
+  - 1800
+  random_seed: 20261110
+candidate_audit:
+  policy: first_failed_transition
+  max_duration_s: 5.0
+pose_check_cache:
+  enabled: true
+  path: .cache/pose_checks.sqlite3
+pose_search:
+  mount_axes:
+  - +Z
+  - -Z
+  - +X
+  - -X
+  - +Y
+  - -Y
+  initial_step_mm: 200
+  coarse_budget_fraction: 0.65
+  refinement_steps_mm:
+  - 100
+  - 50
+  refinement_centers_per_mount: 24
+  floor_z_world_mm: -800.0
+  representative_side_obstacle: conveyor
+  representative_side_axis: 1
+  representative_side_sign: 1
+  excluded_obstacles:
+  - wall
+  reach_margin_mm: 25.0
+  domain_world_limits_mm: null

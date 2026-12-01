@@ -1,0 +1,263 @@
+{
+  "schema_version": 3,
+  "scope": "proposed_local_search_domain",
+  "evaluation": "arithmetic_estimate_only",
+  "count_scope": "initial_domain_before_adaptive_expansion",
+  "parameterization": "camera_x_horizontal_cross_world_z",
+  "boundary_policy": "adaptive_verified_frontier",
+  "position_basis_columns_ach_in_scene_world": [
+    [
+      -0.07577491827109603,
+      0.99712461814629,
+      0.0
+    ],
+    [
+      -0.9970675196803211,
+      -0.07577925762776626,
+      0.0
+    ],
+    [
+      0.010701540054630782,
+      0.0,
+      1.0
+    ]
+  ],
+  "base_rotation_delta_matrix": [
+    [
+      1.0,
+      0.0,
+      0.0
+    ],
+    [
+      0.0,
+      1.0,
+      0.0
+    ],
+    [
+      0.0,
+      0.0,
+      1.0
+    ]
+  ],
+  "parameter_limits_mm": {
+    "a": [
+      -300,
+      300
+    ],
+    "c": [
+      -300,
+      300
+    ],
+    "h": [
+      -200,
+      200
+    ]
+  },
+  "world_domain_aabb_mm": {
+    "min": [
+      -321.86986092521585,
+      -321.8540331924262,
+      -203.21046201638924
+    ],
+    "max": [
+      321.86986092521585,
+      321.8540331924262,
+      203.21046201638924
+    ]
+  },
+  "offsets_camera_x_mm": [
+    -150,
+    -100,
+    -50,
+    0,
+    50,
+    100,
+    150
+  ],
+  "grids": [
+    {
+      "name": "coarse_100",
+      "step_ach_mm": [
+        100,
+        100,
+        100
+      ],
+      "base_center_counts_ach": [
+        7,
+        7,
+        5
+      ],
+      "base_center_count": 245,
+      "query_step_ach_mm": [
+        50,
+        100,
+        100
+      ],
+      "normal_map_point_count": 455,
+      "query_limits_a_mm": [
+        -300,
+        300
+      ],
+      "window_eligible_counts_ach": [
+        3,
+        7,
+        5
+      ],
+      "window_eligible_center_count": 105,
+      "window_center_a_limits_mm": [
+        -100,
+        100
+      ],
+      "naive_seven_combination_count": 1715
+    },
+    {
+      "name": "recommended_first_pass",
+      "step_ach_mm": [
+        50,
+        100,
+        100
+      ],
+      "base_center_counts_ach": [
+        13,
+        7,
+        5
+      ],
+      "base_center_count": 455,
+      "query_step_ach_mm": [
+        50,
+        100,
+        100
+      ],
+      "normal_map_point_count": 455,
+      "query_limits_a_mm": [
+        -300,
+        300
+      ],
+      "window_eligible_counts_ach": [
+        7,
+        7,
+        5
+      ],
+      "window_eligible_center_count": 245,
+      "window_center_a_limits_mm": [
+        -150,
+        150
+      ],
+      "naive_seven_combination_count": 3185
+    },
+    {
+      "name": "regular_50",
+      "step_ach_mm": [
+        50,
+        50,
+        50
+      ],
+      "base_center_counts_ach": [
+        13,
+        13,
+        9
+      ],
+      "base_center_count": 1521,
+      "query_step_ach_mm": [
+        50,
+        50,
+        50
+      ],
+      "normal_map_point_count": 1521,
+      "query_limits_a_mm": [
+        -300,
+        300
+      ],
+      "window_eligible_counts_ach": [
+        7,
+        13,
+        9
+      ],
+      "window_eligible_center_count": 819,
+      "window_center_a_limits_mm": [
+        -150,
+        150
+      ],
+      "naive_seven_combination_count": 10647
+    },
+    {
+      "name": "fine_25",
+      "step_ach_mm": [
+        25,
+        25,
+        25
+      ],
+      "base_center_counts_ach": [
+        25,
+        25,
+        17
+      ],
+      "base_center_count": 10625,
+      "query_step_ach_mm": [
+        25,
+        25,
+        25
+      ],
+      "normal_map_point_count": 10625,
+      "query_limits_a_mm": [
+        -300,
+        300
+      ],
+      "window_eligible_counts_ach": [
+        13,
+        25,
+        17
+      ],
+      "window_eligible_center_count": 5525,
+      "window_center_a_limits_mm": [
+        -150,
+        150
+      ],
+      "naive_seven_combination_count": 74375
+    },
+    {
+      "name": "dense_10",
+      "step_ach_mm": [
+        10,
+        10,
+        10
+      ],
+      "base_center_counts_ach": [
+        61,
+        61,
+        41
+      ],
+      "base_center_count": 152561,
+      "query_step_ach_mm": [
+        10,
+        10,
+        10
+      ],
+      "normal_map_point_count": 152561,
+      "query_limits_a_mm": [
+        -300,
+        300
+      ],
+      "window_eligible_counts_ach": [
+        31,
+        61,
+        41
+      ],
+      "window_eligible_center_count": 77531,
+      "window_center_a_limits_mm": [
+        -150,
+        150
+      ],
+      "naive_seven_combination_count": 1067927
+    }
+  ],
+  "rm4d_filtered_candidate_count": null,
+  "phi_validated_candidate_count": null,
+  "final_query_count_after_adaptive_expansion": null,
+  "input_sha256": {
+    "config/base_search_estimate.yaml": "7ca53d67e73d8a8d8f30f47576e13ec876021c108b0011dffcab6f45e2e10eca",
+    "config/scene.yaml": "506b79192dd9552aeca479ae9f1769e53e0be79d6594de9a088de04cca053ed4",
+    "model/scene_model.json": "9506eb6d643dfb46c21f6047a31e2b3ed51e55a20836126962be478bb3e52e74",
+    "src/deburring_re/search/estimate.py": "1a49310fcbb3d5c3a8ca68a677f87157f4be3bffde52581852b5cd4206debaff"
+  }
+}

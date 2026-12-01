@@ -1,0 +1,58 @@
+# 单位置迁移验证：原始基座完整链与离散预筛；不代表全域搜索。
+schema_version: 2
+scene_config: config/scene.yaml
+tool_config: config/tool.yaml
+planning_config: config/trim_plan.yaml
+mode_config: config/trim_pipeline_simulate.yaml
+robot_model: project_urdf
+output_root: Output
+phi_python_workspace: CODE/deburring_re/runtime/phi-python
+phi_request_timeout_s: 30.0
+cache_max_bytes: 268435456
+search:
+  initial_limits_ach_mm:
+  - - 0
+    - 0
+  - - 0
+    - 0
+  - - 0
+    - 0
+  step_ach_mm:
+  - 50
+  - 100
+  - 100
+  refinement_steps_ach_mm: []
+  refinement_center_limit: 0
+  guard_limits_ach_mm:
+  - - 0
+    - 0
+  - - 0
+    - 0
+  - - 0
+    - 0
+  max_query_positions: 1
+  relative_validation_limit: null
+  seven_base_limit: 0
+  inverse_seed_count: 0
+  full_plan_timeout_s: 300.0
+  required_region_scope: perception_valid_regions
+  baseline_candidate_policy: all_passed_or_more_regions_than_origin
+rm4d:
+  path: model/a12_rm4d_v2.npz
+  sample_count: 2000000
+  batch_size: 2000
+  resolution_mm: 50
+  angle_resolution_deg: 5
+  xy_limits_mm:
+  - -1800
+  - 1800
+  z_limits_mm:
+  - -1800
+  - 1800
+  random_seed: 20261110
+candidate_audit:
+  policy: first_failed_transition
+  max_duration_s: 5.0
+pose_check_cache:
+  enabled: true
+  path: .cache/pose_checks.sqlite3

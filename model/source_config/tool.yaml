@@ -1,0 +1,14 @@
+# 两段真实圆柱组成的刀具，长度统一为 mm。schema 不兼容时拒绝。
+# 基点为 robot_ee 原点；两个向量都在 robot_ee 中表达，不是各圆柱的局部向量。
+# +Z_tool 沿第二段，+X_tool 为第一段反向在 +Z_tool 垂面的投影，+Y_tool 按右手系确定。
+# 安装变换、第二段轴向范围在初始化时计算，不接受手写 T_robot_ee_tool。
+schema_version: 1
+length_unit: mm
+mounting_frame_id: robot_ee
+tool_frame_id: tool
+# 沿末端 +Z 向下延伸 100.5 mm；第二段长 62.1 mm、直径 64 mm、与 +Z 成 55°，绕 J6 安装方向为 135°。
+base_to_bend_vector_mm: [0.0, 0.0, 100.5]
+bend_to_tip_vector_mm: [-35.970056647587, 35.970056647587, 35.619096697400]
+# 用户确认的实际圆柱直径，不是可视化缩放比例。
+base_cylinder_diameter_mm: 100.0
+tip_cylinder_diameter_mm: 64.0

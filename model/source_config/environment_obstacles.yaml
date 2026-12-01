@@ -1,0 +1,56 @@
+# show-execute、pipeline IK 和独立离线 cuRobo 审查使用的静态环境障碍碰撞体。
+# 感知阶段拟合的桌面平面会在本帧运行时额外加入同一个 cuRobo 碰撞距离场；
+# 固定安装接触按 curobo_collision.yaml 中的明确 link/障碍对处理，不能全局关闭
+# base 或豁免活动关节。
+# schema_version 不兼容时拒绝；坐标必须属于 robot_base，长度单位为 mm。
+# obstacles 可留空；新增障碍时每项按 type 提供且只提供对应字段。
+schema_version: 1
+frame_id: robot_base
+length_unit: mm
+
+obstacles:
+  - name: wall
+    type: box
+    corner_a_mm: [1500, 300, 1500]
+    corner_b_mm: [-1500, 400, -1500]
+  - name: conveyor
+    type: box
+    corner_a_mm: [385, -367, -199]
+    corner_b_mm: [-1625, -1167, -800]
+  - name: base
+    type: box
+    corner_a_mm: [176, 124, 0]
+    corner_b_mm: [-176, -127, -800]
+  - name: column_a
+    type: cylinder
+    center_a_mm: [-820, -336, 2000]
+    center_b_mm: [-820, -336, -367]
+    diameter_mm: 25
+  - name: column_b
+    type: cylinder
+    center_a_mm: [-820, -1176, 2000]
+    center_b_mm: [-820, -1176, -367]
+    diameter_mm: 25
+
+# 长方体使用轴对齐包围盒的一组斜对角点，两个角点的三个坐标都必须不同。
+# 将 `obstacles: []` 换为下面任意一类列表项；可添加多个列表项。
+# obstacles:
+#   - name: workbench_guard
+#     type: box
+#     corner_a_mm: [500, -600, 0]
+#     corner_b_mm: [650, -500, 900]
+
+# 圆柱体由轴线两端圆心 A/B 和直径定义，不区分顶底。
+# obstacles:
+#   - name: post
+#     type: cylinder
+#     center_a_mm: [800, 0, 1000]
+#     center_b_mm: [800, 0, 0]
+#     diameter_mm: 80
+
+# 圆球使用球心和直径。
+# obstacles:
+#   - name: fixture_ball
+#     type: sphere
+#     center_mm: [900, 200, 500]
+#     diameter_mm: 120

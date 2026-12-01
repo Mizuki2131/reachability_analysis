@@ -1,0 +1,292 @@
+# 主规划配置，供 ai-trim-pipeline 的规划阶段使用。
+# schema_version 不兼容时拒绝；相对路径相对项目根目录，三维长度用 mm、图像裁剪距离用 px、配置角度用 deg。
+# 规划对象只返回内存数据；pipeline 在各工序数据固定后同步写入 session，并在发布前完成连续 IK、
+# TOPP-RA 和 8 ms 控制周期稠密采样。
+schema_version: 8
+
+# 规划/执行共同 frame 契约；规划 session 会固化该文件副本。
+common_config_path: config/trim_common.yaml
+
+workflow:
+  # 规划 session 输出根目录；各阶段完成后同步写入对应产物。
+  output_root: Output/plan
+  # 在线 debug/produce 保存可复现标准帧的根目录；每帧写入 <capture_id>/。
+  raw_output_root: Output/raw
+
+models:
+  # 模型文件必须通过 manifest 的文件名、大小、SHA-256 和推理契约校验。
+  manifest: data/models/manifest.yaml
+  pointdino: data/models/best_point_f1@10px_epoch_95.pth
+  # PointDINO 不随 Python 包发布模型 YAML；这里固定项目实际训练结构。
+  pointdino_config: config/pointdino.yaml
+
+inference:
+  # PointDINO 从深度源图直接输出路径点；坐标为原图 (x,y)，分数阈值参考训练指标。
+  pointdino_score_threshold: 0.288
+  # 预测点先找最近有效源像素，再以该像素三维坐标找最近一次体素化点。
+  pointdino_max_pixel_mapping_distance_px: 10.0
+  pointdino_max_voxel_mapping_distance_mm: 5.0
+  # 第一次全帧体素化；PointDINO 映射、工作台平面和俯视轮廓都复用该点云。
+  voxel_size_mm: 0.5
+  normal_knn: 10
+  # 规划器的最小可执行路径契约为两个姿态；后续仍逐姿态执行姿态、台面和碰撞门控。
+  min_boundary_points: 2
+  max_boundary_points: 4000
+  # 彼此独立路径的三维连通分量最大相邻间隙；超过该值不连通、不合并。
+  max_component_gap_mm: 10.0
+  max_path_gap_mm: 10.0
+  max_off_boundary_distance_mm: 10.0
+  max_branch_depth_mm: 10.0
+  # 左右护栏裁剪线：每个距离表示该线段端点距对应图像边界的像素数；
+  # 上下端之间按行线性插值，两条线之间保留中间区域。0.0 表示不从该侧裁剪。
+  guardrail_crop:
+    left_top_remove_distance_px: 0
+    left_bottom_remove_distance_px: 150
+    right_top_remove_distance_px: 280
+    right_bottom_remove_distance_px: 140
+  # PointDINO 路径质量门控。当前配置全部开启，模型映射后的路径必须满足下列质量阈值；
+  # 有限值、坐标系和路径构造所需的基础数据契约始终校验。
+  gates:
+    score_threshold: true
+    pixel_mapping_distance: true
+    voxel_mapping_distance: true
+    path_point_count: true
+    branch_depth: true
+    path_gap: true
+    off_boundary_distance: true
+    contour_component: true
+    path_contour_distance: true
+  # 平面拟合、台面剔除和外轮廓提取均直接使用第一次 0.5 mm 全帧点云。
+  # PointDINO 路径锚点按去除工作台后的泡沫俯视外轮廓弧长排序；轮廓直接来自 0.5 mm 一次体素点云。
+  target_ordering:
+    support_plane_bottom_quantile: 0.35
+    support_plane_distance_threshold_mm: 3.0
+    support_plane_minimum_inlier_count: 100
+    support_plane_max_tilt_deg: 11.46
+    object_minimum_height_above_plane_mm: 10.0
+    # 可视化和 PointDINO 前置掩码去除相机 +Z 方向 0~1000 mm 的点。
+    minimum_camera_z_mm: 1000.0
+    contour_morphology_radius_cells: 2
+    contour_tangent_half_window_points: 3
+    # 单条飞边锚点超过该距离时只拒绝该飞边，不中止同帧其余飞边。
+    path_contour_max_distance_mm: 50.0
+    # 闭合飞边处理策略：clean_and_reorder 清洗闭合轮廓并按主体轮廓重新排序；
+    # raw_contour 保留原始轮廓，跳过闭合轮廓清洗和切除飞边后的重新排序。
+    flash_closure_mode: raw_contour
+    # clean_and_reorder 模式下，拟合端点仅在此容差内连接原轮廓以识别闭合飞边。
+    flash_closure_max_endpoint_gap_mm: 5.0
+  # 感知基种子；运行时按离线输入帧指纹和工序名派生，不直接作为全局共享种子。
+  random_seed: 0
+
+geometry:
+  # 相机点云到机器人基座的外参及边界/法向几何参数。
+  transforms_path: config/transforms.yaml
+  transform_name: T_robot_base_mecheye_camera
+  camera_frame_id: mecheye_camera
+  sample_interval_mm: 10.0
+  point_smoothing_window: 7
+  normal_smoothing_window: 5
+  normal_orientation: toward_camera
+
+tool_pose_planning:
+  # 切削姿态 schema 8：adaptive/fixed/region_heading 三种模式都要求正向走刀和切入侧。
+  # 空驶碰撞门控与模式无关。
+  schema_version: 8
+  parameters:
+    # adaptive：按局部表面法向自适应并向朝下软目标调整；fixed：J6 轴竖直向下，保持配置推导的安装关系。
+    cut_pose_mode: adaptive
+    # +Z_tool 逐姿态指向泡沫俯视轮廓局部内侧，与顺/逆时针加工顺序无关。
+    cut_side_orientation: inward
+    # 切削轴 +Z_tool 与机器人基座 +Z 的最小夹角，单位 deg；这是 adaptive 的硬下限。
+    minimum_cut_axis_to_robot_base_positive_z_angle_deg: 90.0
+    # adaptive 的朝下软目标；125° 等价于 +Z_tool 与竖直向下方向成 55°。
+    preferred_cut_axis_to_robot_base_positive_z_angle_deg: 125.0
+    # adaptive 的独立 +Z_tool 朝基座 -Z 分量硬下限，必须不强于上面的最小夹角约束。
+    minimum_cut_tool_z_axis_robot_base_downward_component: 0.0
+    # 姿态质量门控：不满足走刀方向或轮廓内侧约束的区域显式拒绝。
+    enable_boundary_travel_gate: true
+    enable_cut_side_gate: true
+    enable_cut_axis_gate: true
+
+# 两段圆柱的真实向量和直径；安装矩阵和轴向范围在初始化时推导。
+tool_config_path: config/tool.yaml
+collision_config_path: config/curobo_collision.yaml
+
+# 工件从成像位置移动到规划切除位置的理想 xyz 平移；姿态保持不变。
+conveyor:
+  # 工件从成像位置到规划位置的理想相机系 xyz 平移，不改变姿态。
+  frame_id: mecheye_camera
+  translation_mm: [-40.806397181432, -637.596993254812, -4.527189901523]
+
+motion_planning:
+  # schema 19：保留空驶搜索预算；全图/区域重规划前先尝试固定锚点的有界局部关节修复。
+  schema_version: 19
+  # 以下参数只在 plan 阶段使用：展平后的笛卡尔 waypoint IK 分支选择、TOPP-RA 和控制周期稠密采样均在此阶段完成。
+  control_period_s: 0.008
+  # TOPP-RA 每个 IK waypoint 的离散网格密度。
+  toppra_grid_points_per_waypoint: 8
+  # JAKA A12 关节速度、加速度、jerk 和关节范围从该严格 YAML 加载；切割/非切割段分别独立设置速度与加速度比例。
+  jaka_a12_limits_path: config/jaka_a12_limits.yaml
+  cut_motion_velocity_fraction: 0.8
+  cut_motion_acceleration_fraction: 0.8
+  non_cut_motion_velocity_fraction: 1.0
+  non_cut_motion_acceleration_fraction: 1.0
+  # IK 收敛/复用精度应明显严格于最终切割精度，避免容差内重复上一解造成阶梯误差。
+  max_position_error_mm: 0.01
+  max_orientation_error_deg: 0.00573
+  # 最终稠密 FK 位置误差门控，独立于原生 IK 的 max_position_error_mm，单位 mm。
+  # 切割段保持高精度；非切割段适当放宽，但仍必须通过最终门控。
+  max_dense_fk_cut_position_error_mm: 0.5
+  max_dense_fk_non_cut_position_error_mm: 5.0
+  # 仅切割段允许在期望笛卡尔路径误差峰值处插入矫正 waypoint 并重跑 IK/TOPP-RA；
+  # 非切割段超出门控时直接拒绝，不通过插点破坏平滑性。
+  dense_fk_cut_correction_max_iterations: 32
+  # 切割段每轮按误差峰值分散插入的最大笛卡尔矫正点数量。
+  dense_fk_correction_max_points_per_iteration: 256
+  # FK矫正插点先仅补解新增点，失败再尝试固定首尾的小窗口DP；稠密碰撞可同样局部加密。
+  # 成功后仍对整条曲线重新做C2/TOPP-RA、FK及稠密碰撞；失败/超时回退原有重规划。
+  local_repair:
+    # 每次轨迹求解的FK插点修复、每次区域规划的稠密碰撞重试分别计数；0沿用原回退。
+    max_attempts: 2
+    max_inserted_waypoints: 256
+    window_radius_waypoints: 3
+    max_window_waypoints: 16
+    # 仅局部IK和候选门控的协作式预算，已开始的原生/GPU调用完成后响应。
+    timeout_s: 0.5
+  # dynamic_programming 为多分支总策略；默认加工块内采用 continuation 连续跟踪，
+  # 异常时局部细分或 beam-DP 恢复，块间由连接图联合比较完整支路。
+  # block_solver: beam_dp 可显式选择逐点多解策略；greedy 仅保留单解参考策略。
+  ik_path_selection:
+    mode: dynamic_programming
+    beam_width: 16
+    candidate_seed_count: 2
+    max_candidates_per_waypoint: 32
+    # beam-DP恢复时每组解保留最近两种周期；连接图另枚举整块合法逐轴整数周期。
+    max_periodic_branches_per_solution: 2
+    # 相邻笛卡尔 waypoint 的单轴 IK 关节变化硬门控，超过该值视为跨越几何支路；单位 deg。
+    max_waypoint_joint_step_deg: 90.0
+    joint_motion_weight: 1.0
+    joint_smoothness_weight: 0.25
+    joint_limit_weight: 0.01
+    joint_limit_margin_fraction: 0.15
+    # 入口发现全轴有限初值的物理解，普通点单解跟踪，异常局部DP恢复。
+    block_solver: continuation
+    continuation_recovery_joint_step_deg: 15.0
+    continuation_subdivision_depth: 3
+    continuation_recovery_budget: 64
+    # 使用同一参考进度密度评分；不改变工艺几何，也不新增工具空间指标。
+    score_reference_samples: 65
+    global_connection_budget: 256
+    # 单调时钟预算；在同步数值工序及最多 32 状态碰撞批次之间检查。
+    # 已开始的单次数值/GPU 调用结束后退出，不提供硬实时抢占保证。
+    global_connection_timeout_s: 20.0
+    connection_pair_timeout_s: 3.0
+    connection_quick_timeout_s: 0.5
+  # 区域间空驶核心使用关节连接搜索，边状态通过主进程 cuRobo 批量复核。
+  # 首尾锚点保持原连续 IK 结果，中间姿态由 FK 回写为新的无碰撞路径。
+  joint_blitstar:
+    # 默认 BLIT*；先检查直达边，无安全直达连接时才扩展采样图，不回退到 RRT-Connect。
+    algorithm: blitstar
+    # cut_branch_graph 联合选择加工块分支和自由连接；complete_ik 可用于 surface_bootstrap 的完整 IK 对照。
+    strategy: cut_branch_graph
+    # 仅限制返回完整路线数，不截断局部加工块候选。
+    max_complete_path_options: 2
+    sample_batch_size: 512
+    max_batches: 24
+    # neighbor_count/minimum_solution_batches/early_stop_cost_factor 仅供 blitstar 使用。
+    neighbor_count: 48
+    max_edge_joint_step_deg: 1.0
+    rrt_extension_joint_step_deg: 20.0
+    rrt_goal_bias: 0.1
+    collision_batch_size: 256
+    # BLIT*/RRT-Connect 基种子；运行时按同一离线输入帧指纹派生规划工序种子。
+    random_seed: 20261014
+    minimum_solution_batches: 2
+    early_stop_cost_factor: 1.05
+    # cut_branch_graph 自由连接协调腕部转动与刀具位置；先直线，必要时沿原几何绕障。
+    # complete_ik 是历史完整 IK 对照模式，不应用本组图连接投影参数。
+    # 控制节点投影后仍按 max_edge_joint_step_deg 检查完整关节边，最终稠密门控不变。
+    cartesian_connection:
+      position_tolerance_mm: 0.2
+      joint_sample_step_deg: 4.0
+      max_iterations: 16
+      max_iteration_joint_step_deg: 7.0
+      damping_mm: 1.0
+      arm_mobility_fraction: 0.2
+  trajectory_profile:
+    # *_limit 是物理/工程上限；*_fraction 是本次轨迹实际使用的分数。
+    linear_velocity_limit_mm_s: 4000.0
+    linear_velocity_fraction: 0.6
+    linear_acceleration_limit_mm_s2: 1000.0
+    linear_acceleration_fraction: 0.6
+    angular_velocity_limit_deg_s: 720.0
+    angular_velocity_fraction: 1.0
+    angular_acceleration_limit_deg_s2: 720.0
+    angular_acceleration_fraction: 1.0
+  # 按每个工艺段独立简化近共线点，保留段首尾和曲线误差约束；角度仅在此处使用 deg。
+  cut_waypoint_reduction_position_tolerance_mm: 0.05
+  cut_waypoint_reduction_orientation_tolerance_deg: 0.0573
+  # 切割段 RDP 后补回原路径锚点，避免长直段仅剩两点导致关节样条偏离切割线。
+  cut_waypoint_max_position_step_mm: 5.0
+  cut_waypoint_max_orientation_step_deg: 0.5
+  non_cut_waypoint_reduction_position_tolerance_mm: 3.0
+  # 工具相对 TCP 有较长安装偏置，非切割段姿态简化仍限制在 0.5° 以内，避免外扩间距被姿态误差侵蚀。
+  non_cut_waypoint_reduction_orientation_tolerance_deg: 0.5
+  # 非切割段 RDP 简化后沿原始表面曲线补回执行锚点，避免长弦段在关节空间插值时产生过大 FK 偏差。
+  non_cut_waypoint_max_position_step_mm: 10.0
+  non_cut_waypoint_max_orientation_step_deg: 2.865
+  # plan 阶段用该关节目标做 FK，构造首尾 MoveJ 与中间 TrajP 路径的全局安全 TCP。
+  global_safe_joint_target:
+    target_joint_position_deg: [90.0, 120.0, 120.0, 0.0, 120.0, 135.0]
+  duplicate_position_tolerance_mm: 0.000001
+  duplicate_orientation_tolerance_deg: 0.0000573
+
+planning:
+  schema_version: 11
+
+  # 路径 schema 11：保留闭合飞边清洗，不按主体轮廓裁剪或拆分切削路径。
+  # 每条原切削段先内向过切，首尾再以第二段刀具半径在 Y_tool/Z_tool 平面延长。
+  parameters:
+    transfer_geometry: surface_bootstrap
+    # contact_retract 可选模式的局部退刀初值；surface_bootstrap 不使用该值。
+    retreat_distance_mm: 60.0
+    # contact_retract 使用同一套候选用于所有帧；端点碰撞尝试更远退出，不可达也尝试更近退出。
+    retreat_distance_candidates_mm: [60.0, 120.0, 40.0, 80.0, 160.0, 20.0, 200.0]
+    # 相机图像视角，从十二点方向开始环绕目标排序。
+    target_order_direction: counterclockwise
+
+    # 表面图粗体素尺寸、近邻数量和最大连边长度，单位分别为 mm、无量纲、mm。
+    surface_voxel_size_mm: 10.0
+    graph_neighbor_count: 16
+    graph_max_edge_length_mm: 35.0
+    # 相邻切削区域按目标顺序串行计算，直接合并端点距离单位为 mm。
+    path_merge_distance_mm: 20.0
+    # 两端的总姿态差；不复用 max_rotation_step_deg 的离散采样限制。
+    path_merge_max_rotation_deg: 20.0
+
+    # SciPy cKDTree 完整点云快速只读最近邻索引的叶节最大点数。
+    nearest_leaf_size: 128
+    # 径向及已检测桌面朝上法向候选都复核完整点云间距，优先外扩位移较小者。
+    # 空驶核心到完整已观测点云的最小间距和额外外扩余量，单位 mm。
+    # 自由核心初始净空目标，须容纳直径 100 mm 的刀具第一段及保守球包络。
+    surface_clearance_mm: 80.0
+    clearance_margin_mm: 5.0
+    # 最近邻间距不满足时的径向外扩最大轮数。
+    max_clearance_expansion_iterations: 12
+    # A* 折线简化、Chaikin 平滑与 Bézier 采样参数，距离单位 mm。
+    path_simplification_tolerance_mm: 8.0
+    smoothing_iterations: 3
+    curve_sample_step_mm: 2.5
+    transition_blend_distance_mm: 80.0
+    # 每条切削段沿局部轮廓内侧偏移的过切量，单位 mm。
+    overcut_inward_mm: 1.5
+    # 端点延长长度固定为第二段刀具半径；方向朝 -Z_tool，首端为 -Y_tool/-Z_tool，
+    # 末端为 +Y_tool/-Z_tool；与对应 Y_tool 方向的夹角，单位 deg。
+    cut_endpoint_extension_angle_deg: 15.0
+    max_travel_turn_angle_deg: 60
+
+    max_position_step_mm: 10.0
+    max_rotation_step_deg: 2.865
+    # 表面模式也用该范围约束固定姿态进出刀控制点，同时容纳轴向端点及安装原点。
+    workspace_min_mm: [-1500.0, -1500.0, -200.0]
+    workspace_max_mm: [1500.0, 1500.0, 2000.0]

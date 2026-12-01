@@ -1,0 +1,6 @@
+grid,base_center_count,normal_map_point_count,window_eligible_center_count
+coarse_100,245,455,105
+recommended_first_pass,455,455,245
+regular_50,1521,1521,819
+fine_25,10625,10625,5525
+dense_10,152561,152561,77531

@@ -1,0 +1,32 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>A12 · 雅可比灵活度工作空间</title>
+<style>
+:root{color-scheme:light;font-family:system-ui,-apple-system,"Noto Sans CJK SC",sans-serif;color:#233447;background:#f1f4f7;font-size:14px}*{box-sizing:border-box}body{margin:0;padding:26px;max-width:1920px;margin-inline:auto}h1{margin:0 0 8px;font-size:27px;letter-spacing:-.6px}p{line-height:1.65;margin:7px 0}.sub{color:#65768a}.cards{display:flex;gap:12px;margin:20px 0;flex-wrap:wrap}.card{background:#fff;border:1px solid #e1e6ed;border-radius:10px;padding:13px 19px;min-width:165px;flex:1}.card span{display:block;color:#708096;font-size:12px}.card strong{display:block;font-size:24px;margin-top:5px}.controls{display:flex;align-items:center;gap:16px;flex-wrap:wrap;background:#fff;border:1px solid #e1e6ed;border-radius:10px;padding:14px 16px}label{display:flex;align-items:center;gap:7px}select,button,input[type=number]{border:1px solid #cdd6e0;background:#fff;border-radius:5px;padding:6px 9px;color:inherit}button{cursor:pointer}input[type=range]{accent-color:#178261}.grid{display:grid;grid-template-columns:minmax(0,1.8fr) minmax(360px,1fr);gap:16px;margin-top:16px}.panel{background:#fff;border:1px solid #e1e6ed;border-radius:10px;min-width:0;overflow:hidden}.panel h2{font-size:15px;margin:16px 18px 5px}.chart{height:650px;width:100%;min-width:0}.detailChart{height:430px;width:100%}.caption{padding:0 18px 14px;color:#647589;font-size:12px;line-height:1.65}.details{padding:2px 18px 18px}.details table{width:100%;border-collapse:collapse;font-size:12px}.details td{border-bottom:1px solid #edf0f4;padding:7px 4px}.details td:last-child{text-align:right;font-variant-numeric:tabular-nums}.note{background:#eaf1f6;border-radius:8px;padding:14px 18px;margin-top:16px;color:#4b6075;font-size:13px}.red{color:#cd352d}.green{color:#12875a}.mono{font-family:ui-monospace,monospace;word-break:break-all}.status{min-height:20px;font-size:12px;color:#65768a;margin:12px 4px 0}@media(max-width:1000px){body{padding:14px}.grid{grid-template-columns:1fr}.chart{height:560px}}
+</style>
+<script>__PLOTLY__</script>
+</head>
+<body>
+<h1>A12 · 雅可比灵活度工作空间</h1>
+<p class="sub">项目 A12 URDF · 新刀具尖端 · 固定基座坐标系 / mm · 关节限位及完整本体 / 工具自碰撞检查</p>
+<div class="cards" id="workspaceCards"></div>
+<div class="controls">
+<label>同一体素姿态统计 <select id="aggregateMode"><option value="best">最佳灵活度</option><option value="mean">平均灵活度</option><option value="worst">最差灵活度</option></select></label>
+<label><input type="checkbox" id="enableSlice">Z 切片 <input type="range" id="sliceHeight" step="50" aria-label="Z切片高度"><span id="sliceLabel"></span></label>
+<label>保留半空间 <select id="clipSpace"><option value="all">完整空间</option><option value="positiveX" selected>X ≥ 0（剖开内部）</option><option value="negativeX">X ≤ 0</option><option value="positiveY">Y ≥ 0</option><option value="negativeY">Y ≤ 0</option></select></label>
+<label>最少样本 <input type="number" id="minimumSamples" value="1" min="1" style="width:65px"></label>
+<button id="resetCamera">重置视角</button>
+<button id="exportWorkspace">导出当前图 PNG</button>
+</div>
+<div class="status" id="workspaceStatus"></div>
+<div class="grid">
+<section class="panel"><h2>新刀具尖端的已采样工作空间</h2><div class="chart" id="jacobianWorkspacePlot"></div><div class="caption">默认剖开半空间以查看内部，可切回完整空间。拖动旋转，滚轮缩放，点击体素查看实际姿态。<span class="red">红色：接近奇异</span>；<span class="green">绿色：局部运动更灵活</span>。颜色上限固定为 ρ = <span id="greenLimit"></span>，切片和统计切换不改变色标。</div></section>
+<section class="panel"><h2>所选体素 · 实际采样姿态</h2><div class="detailChart" id="jacobianPosePlot"></div><div class="details"><p id="selectedExplanation" class="sub">点击左侧空间体素查看机械臂与新刀具姿态。</p><table id="selectedMetrics"></table></div></section>
+</div>
+<div class="note"><p><strong>颜色指标：</strong>ρ = σ<sub>min</sub> / σ<sub>max</sub>，对无量纲雅可比 J̄ = [J<sub>v</sub> / L ; J<sub>ω</sub>] 求奇异值，L = <span id="characteristicLength"></span> mm。ρ 越接近 0，越接近运动学奇异；ρ 越大，六维运动能力越均衡。机械臂始终为六轴，颜色不代表增加了机械自由度。</p><p><strong>空间含义：</strong>每个点代表一个已命中的 <span id="voxelSize"></span> mm 体素，最佳 / 平均 / 最差均由该体素内实际采样姿态计算。最佳模式表示存在较灵活的采样姿态，不表示任意姿态都可行；未采样到的体素仍未知。视图未加入工件、桌面或固定环境碰撞，也未限制泡沫修边姿态，完整路径可行性继续由原可达性分析评估。</p></div>
+<script>const WORKSPACE_DATA=__DATA__;</script>
+<script>__VIEWER__</script>
+</body>
+</html>

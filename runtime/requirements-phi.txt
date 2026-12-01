@@ -1,0 +1,4 @@
+# Dependencies of the specified cp312 Phi wheel in the verified service.
+loguru==0.7.3
+numpy==2.2.6
+scipy==1.15.3

@@ -1,0 +1,10 @@
+Output/
+.venv/
+*.egg-info/
+__pycache__/
+.cache/
+
+
+model/a12_rm4d_v2.npz
+model/a12_rm4d_v2.json
+*.py[cod]

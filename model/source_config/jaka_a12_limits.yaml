@@ -1,0 +1,11 @@
+# JAKA A12 规划限制配置。数值来自项目确认的控制器规划约束。
+# schema_version 不兼容或数组长度不是 6 时拒绝加载；角度单位为 deg，
+# 速度/加速度/jerk 单位分别为 deg/s、deg/s²、deg/s³。
+schema_version: 1
+model: jaka_a12
+
+max_velocity: [150, 150, 210, 210, 210, 210]
+max_acceleration: [300, 300, 300, 400, 400, 400]
+max_jerk: [1000, 1000, 1000, 1000, 1000, 1000]
+joint_limit_upper: [360, 360, 360, 360, 360, 360]
+joint_limit_lower: [-360, -360, -360, -360, -360, -360]

@@ -1,0 +1,404 @@
+{
+  "schema_version": 1,
+  "scene_id": "foam_20261106_163218_950113_camera_x_sweep",
+  "stage": "geometric_scene_prepared",
+  "reachability_evaluation": "not_run",
+  "kinematic_identity": "latest_project_urdf",
+  "controller_dh_snapshot": null,
+  "base_placement": {
+    "mode": "translation_only",
+    "reference_frame_id": "scene_world",
+    "translation_axes": [
+      "x",
+      "y",
+      "z"
+    ],
+    "fixed_rotation_delta_matrix": [
+      [
+        1.0,
+        0.0,
+        0.0
+      ],
+      [
+        0.0,
+        1.0,
+        0.0
+      ],
+      [
+        0.0,
+        0.0,
+        1.0
+      ]
+    ]
+  },
+  "T_scene_world_robot_base_reference_matrix_mm": [
+    [
+      1.0,
+      0.0,
+      0.0,
+      0.0
+    ],
+    [
+      0.0,
+      1.0,
+      0.0,
+      0.0
+    ],
+    [
+      0.0,
+      0.0,
+      1.0,
+      0.0
+    ],
+    [
+      0.0,
+      0.0,
+      0.0,
+      1.0
+    ]
+  ],
+  "capture": {
+    "capture_id": "20261106_163218_950113",
+    "path_workspace": "traj_workflow/deburring/test_data/20261106_163218_950113/Output/raw/20261106_163218_950113",
+    "image_size_px": [
+      2448,
+      2048
+    ],
+    "pixel_grid_id": "mecheye_depth_source_grid",
+    "cloud_shape": [
+      2048,
+      2448,
+      3
+    ],
+    "cloud_dtype": "float64",
+    "finite_point_count": 4483693,
+    "invalid_point_count": 529811,
+    "raw_aabb_camera_mm": {
+      "min": [
+        -716.0184326171875,
+        -452.2549743652344,
+        1365.3583984375
+      ],
+      "max": [
+        655.59033203125,
+        491.25433349609375,
+        2374.53955078125
+      ]
+    },
+    "processed_collision_cloud": "requires_original_perception_pipeline"
+  },
+  "T_robot_base_mecheye_camera_matrix_mm": [
+    [
+      -0.07577491827109603,
+      -0.9970803653430231,
+      -0.009429040695214295,
+      -835.1070000000001
+    ],
+    [
+      -0.9970675196803211,
+      0.07586865430162418,
+      -0.010015412771962568,
+      -762.576
+    ],
+    [
+      0.010701540054630782,
+      0.008642473134695374,
+      -0.9999053878735602,
+      1364.552
+    ],
+    [
+      0.0,
+      0.0,
+      0.0,
+      1.0
+    ]
+  ],
+  "tool_config_local": "config/tool.yaml",
+  "tool": {
+    "schema_version": 1,
+    "length_unit": "mm",
+    "mounting_frame_id": "robot_ee",
+    "tool_frame_id": "tool",
+    "base_to_bend_vector_mm": [
+      0.0,
+      0.0,
+      98.8
+    ],
+    "bend_to_tip_vector_mm": [
+      -59.255020854238,
+      59.255020854238,
+      58.676869438712
+    ],
+    "base_cylinder_diameter_mm": 64.0,
+    "tip_cylinder_diameter_mm": 52.0
+  },
+  "derived_tool": {
+    "T_robot_ee_tool_matrix_mm": [
+      [
+        -0.40557978767263836,
+        -0.7071067811865475,
+        -0.5792279653395694,
+        -59.255020854238
+      ],
+      [
+        0.40557978767263836,
+        -0.7071067811865475,
+        0.5792279653395694,
+        59.255020854238
+      ],
+      [
+        -0.8191520442889922,
+        0.0,
+        0.5735764363510455,
+        157.476869438712
+      ],
+      [
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ]
+    ],
+    "tip_axial_extent_tool_mm": [
+      -102.30000000000007,
+      0.0
+    ],
+    "cut_endpoint_extension_mm": 13.0
+  },
+  "fixed_environment": {
+    "schema_version": 1,
+    "frame_id": "robot_base",
+    "length_unit": "mm",
+    "obstacles": [
+      {
+        "name": "wall",
+        "type": "box",
+        "corner_a_mm": [
+          1500,
+          300,
+          1500
+        ],
+        "corner_b_mm": [
+          -1500,
+          400,
+          -1500
+        ]
+      },
+      {
+        "name": "conveyor",
+        "type": "box",
+        "corner_a_mm": [
+          385,
+          -367,
+          -199
+        ],
+        "corner_b_mm": [
+          -1625,
+          -1167,
+          -800
+        ]
+      },
+      {
+        "name": "base",
+        "type": "box",
+        "corner_a_mm": [
+          176,
+          124,
+          0
+        ],
+        "corner_b_mm": [
+          -176,
+          -127,
+          -800
+        ]
+      },
+      {
+        "name": "column_a",
+        "type": "cylinder",
+        "center_a_mm": [
+          -820,
+          -336,
+          2000
+        ],
+        "center_b_mm": [
+          -820,
+          -336,
+          -367
+        ],
+        "diameter_mm": 25
+      },
+      {
+        "name": "column_b",
+        "type": "cylinder",
+        "center_a_mm": [
+          -820,
+          -1176,
+          2000
+        ],
+        "center_b_mm": [
+          -820,
+          -1176,
+          -367
+        ],
+        "diameter_mm": 25
+      }
+    ]
+  },
+  "workspace_mm": {
+    "min": [
+      -1500.0,
+      -1500.0,
+      -200.0
+    ],
+    "max": [
+      1500.0,
+      1500.0,
+      2000.0
+    ]
+  },
+  "global_safe_joint_target_deg": [
+    90.0,
+    120.0,
+    120.0,
+    0.0,
+    120.0,
+    135.0
+  ],
+  "cases": [
+    {
+      "case_id": "camera_x_m150",
+      "offset_mm": -150,
+      "translation_camera_mm": [
+        -190.806397181432,
+        -637.596993254812,
+        -4.527189901523
+      ],
+      "translation_robot_base_mm": [
+        650.2364691859627,
+        141.9185769873851,
+        -3.025575612624525
+      ],
+      "delta_robot_base_mm": [
+        11.366237740664404,
+        149.56012795204816,
+        -1.6052310081946173
+      ]
+    },
+    {
+      "case_id": "camera_x_m100",
+      "offset_mm": -100,
+      "translation_camera_mm": [
+        -140.806397181432,
+        -637.596993254812,
+        -4.527189901523
+      ],
+      "translation_robot_base_mm": [
+        646.447723272408,
+        92.06520100336905,
+        -2.490498609892985
+      ],
+      "delta_robot_base_mm": [
+        7.577491827109603,
+        99.70675196803211,
+        -1.070154005463078
+      ]
+    },
+    {
+      "case_id": "camera_x_m050",
+      "offset_mm": -50,
+      "translation_camera_mm": [
+        -90.806397181432,
+        -637.596993254812,
+        -4.527189901523
+      ],
+      "translation_robot_base_mm": [
+        642.6589773588532,
+        42.21182501935299,
+        -1.9554216071614463
+      ],
+      "delta_robot_base_mm": [
+        3.7887459135548016,
+        49.853375984016054,
+        -0.535077002731539
+      ]
+    },
+    {
+      "case_id": "camera_x_p000",
+      "offset_mm": 0,
+      "translation_camera_mm": [
+        -40.806397181432,
+        -637.596993254812,
+        -4.527189901523
+      ],
+      "translation_robot_base_mm": [
+        638.8702314452984,
+        -7.6415509646630735,
+        -1.4203446044299075
+      ],
+      "delta_robot_base_mm": [
+        0.0,
+        0.0,
+        0.0
+      ]
+    },
+    {
+      "case_id": "camera_x_p050",
+      "offset_mm": 50,
+      "translation_camera_mm": [
+        9.193602818568003,
+        -637.596993254812,
+        -4.527189901523
+      ],
+      "translation_robot_base_mm": [
+        635.0814855317436,
+        -57.49492694867913,
+        -0.8852676016983679
+      ],
+      "delta_robot_base_mm": [
+        -3.7887459135548016,
+        -49.853375984016054,
+        0.535077002731539
+      ]
+    },
+    {
+      "case_id": "camera_x_p100",
+      "offset_mm": 100,
+      "translation_camera_mm": [
+        59.193602818568,
+        -637.596993254812,
+        -4.527189901523
+      ],
+      "translation_robot_base_mm": [
+        631.2927396181888,
+        -107.34830293269518,
+        -0.3501905989668291
+      ],
+      "delta_robot_base_mm": [
+        -7.577491827109603,
+        -99.70675196803211,
+        1.070154005463078
+      ]
+    },
+    {
+      "case_id": "camera_x_p150",
+      "offset_mm": 150,
+      "translation_camera_mm": [
+        109.193602818568,
+        -637.596993254812,
+        -4.527189901523
+      ],
+      "translation_robot_base_mm": [
+        627.503993704634,
+        -157.20167891671124,
+        0.18488640376470972
+      ],
+      "delta_robot_base_mm": [
+        -11.366237740664404,
+        -149.56012795204816,
+        1.6052310081946173
+      ]
+    }
+  ],
+  "phi_wheel_tag": "cp312-cp312-linux_x86_64",
+  "source_manifest_local": "model/source_manifest.json"
+}

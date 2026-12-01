@@ -1,0 +1,27 @@
+[build-system]
+requires = ["setuptools>=77"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "deburring-re"
+version = "0.2.0"
+description = "Offline A12 foam trimming reachability with translation and six mounting directions"
+requires-python = ">=3.14,<3.15"
+dependencies = ["ai-trim==0.4.2", "PyYAML>=6", "matplotlib>=3.10", "plotly>=6", "scipy>=1.16", "numpy>=2"]
+
+[project.optional-dependencies]
+replay = ["mujoco>=3.3"]
+workspace-shell = ["scikit-image==0.26.0"]
+
+[project.scripts]
+deburring-re = "deburring_re.application.cli:main"
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.setuptools.package-data]
+deburring_re = ["viewer/*.html", "viewer/*.js", "workspace/*_viewer/*.html", "workspace/*_viewer/*.js"]
+
+[tool.uv.sources]
+ai-trim = { path = ".cache/upstream/ai_trim_4359c37", editable = true }
+

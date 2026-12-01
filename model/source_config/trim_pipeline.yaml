@@ -1,0 +1,13 @@
+# ai-trim-pipeline 模式选择配置。具体的 source、device、conveyor、grpc 和反馈诊断参数
+# 位于对应的模式子配置；schema_version 不兼容时拒绝，路径相对项目根目录。
+schema_version: 2
+
+# produce 关闭传送带联动、连接 gRPC 信号服务并按生产流程运行；
+# debug 按模式子配置选择传送带联动、执行单轮调试流程；
+# simulate 关闭传送带和 gRPC，使用离线帧与虚拟控制器执行单轮流程。
+mode: simulate
+
+mode_config_paths:
+  produce: config/trim_pipeline_produce.yaml
+  debug: config/trim_pipeline_debug.yaml
+  simulate: config/trim_pipeline_simulate.yaml

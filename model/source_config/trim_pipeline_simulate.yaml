@@ -1,0 +1,53 @@
+# ai-trim-pipeline 虚拟控制器单轮模式配置。
+# 使用项目标准离线帧和 JAKA A12 虚拟控制器；TrajP 通过本机 EDG UDP 反馈端口运行。
+# schema 4 将传送带标定工具专用参数移至 config/measure_conveyor_motion.yaml。
+schema_version: 4
+
+feedback_diagnostics:
+  compare_cartesian_path: true
+
+source:
+  type: offline
+  # 本机保留第三组真实标准帧；采集数据与仓库代码分别保存。
+  capture_dir: ../test_data/capture_preview/20261030_200703_237302
+  camera_ip: null
+  depth_source_2d_exposure_mode: null
+  save_capture: false
+
+device:
+  kind: jaka
+  transport: grpc
+  connection:
+    max_attempts: 3
+    retry_interval_s: 1.0
+    lifecycle_timeout_s: 10.0
+  parameters:
+    ip: 192.168.36.197
+    model: a12
+    servo_step_num: 1
+    edg_stat_ip: 192.168.36.1
+    edg_stat_port: 10010
+    edg_mode: all
+
+conveyor:
+  super_ctl:
+    address: 192.168.36.101:18920
+    username: admin
+    variable_id_path: config/variable_id.yaml
+    request_timeout_s: 5.0
+    request_max_attempts: 3
+    request_retry_interval_s: 0.5
+    reconnect_interval_s: 1.0
+    monitor_ready_timeout_s: 5.0
+  use_conveyor: false
+  axis_alias: belt_2
+  relative_position: -600.0
+  acceleration: 50.0
+  deceleration: 50.0
+  speed: 100.0
+  position_tolerance: 0.2
+  command_timeout_s: 15.0
+  poll_interval_s: 0.05
+  after_start_settle_time_s: 1.0
+
+grpc: null

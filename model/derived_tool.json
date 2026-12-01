@@ -1,0 +1,18 @@
+{
+  "schema_version": 1,
+  "length_unit": "mm",
+  "mounting_frame_id": "robot_ee",
+  "tool_frame_id": "tool",
+  "base_to_bend_vector_mm": [
+    0.0,
+    0.0,
+    98.8
+  ],
+  "bend_to_tip_vector_mm": [
+    -59.255020854238,
+    59.255020854238,
+    58.676869438712
+  ],
+  "base_cylinder_diameter_mm": 64.0,
+  "tip_cylinder_diameter_mm": 52.0
+}

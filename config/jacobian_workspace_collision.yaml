@@ -1,0 +1,10 @@
+# 在已生成雅可比空间上补回碰撞状态，不修改原图或长搜索代码。
+schema_version: 2
+source_workspace: null  # 自动取本项目最新雅可比结果
+self_collision_source: null  # 复用同一新雅可比结果保存的完整自碰撞证据
+analysis_config: config/analysis.yaml
+output_root: Output
+batch_size: 64
+maximum_display_voxels: 200000
+collision_scope: full_robot_tool_self_and_scene
+scene_case: original_base_baseline_workpiece

@@ -1,0 +1,9 @@
+# 规划与执行共同使用的 frame 契约。执行 workflow 可使用规划 session 固化的副本。
+# schema_version 不兼容时拒绝；frame ID 必须与计划、工具变换和控制器 TCP 契约一致。
+schema_version: 1
+
+frames:
+  # robot_base 为计算基座，robot_ee 为 JAKA 控制器 TCP/末端安装 frame，tool 为切削工具 frame。
+  robot_base_frame_id: robot_base
+  controller_tcp_frame_id: robot_ee
+  tool_frame_id: tool

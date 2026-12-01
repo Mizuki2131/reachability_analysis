@@ -1,0 +1,25 @@
+# 仅用于候选数量预估；原安装位置仅是坐标参考，以下范围可平移/扩大，尚非现场安装边界。
+# 基座安装旋转恒定。以下三个参数只决定位置，不能解释为机器人姿态旋转。
+schema_version: 3
+scope: proposed_local_search_domain
+parameterization: camera_x_horizontal_cross_world_z
+# 边界经实际验证仍可达则逐层外扩；已明确不可达则停止该前沿，unknown不当作不可达。
+# 本文件只统计初始域，实际外扩数量由可达性分析器另行统计。
+boundary_policy: adaptive_verified_frontier
+# a 沿相机X在scene_world中的方向u；c沿水平面内与u水平投影垂直的方向v；h沿世界Z。
+# b_world = a*u + c*v + h*[0,0,1]。实际world_z = a*u_z + h。
+parameter_limits_mm:
+  a: [-300, 300]
+  c: [-300, 300]
+  h: [-200, 200]
+grids:
+  - name: coarse_100
+    step_ach_mm: [100, 100, 100]
+  - name: recommended_first_pass
+    step_ach_mm: [50, 100, 100]
+  - name: regular_50
+    step_ach_mm: [50, 50, 50]
+  - name: fine_25
+    step_ach_mm: [25, 25, 25]
+  - name: dense_10
+    step_ach_mm: [10, 10, 10]

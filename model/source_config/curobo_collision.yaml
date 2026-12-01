@@ -1,0 +1,49 @@
+# 离线审查和 pipeline IK 共用的分段碰撞门控；pipeline 在主进程同步执行 GPU 查询、
+# 圆柱计数和实际路径工艺分类，最终稠密复核不使用候选缓存。
+# schema_version 不兼容、未知字段或活动关节接触豁免均拒绝。
+schema_version: 8
+self_collision:
+  # 全部 IK 候选、关节搜索边和全部最终 TrajP 采样都必须通过，无工艺段豁免。
+  # 真实 CAD 凸包 + 跟随 DH 末端的两段外切圆柱；只排除裸臂相邻安装和同一 J6 刚体。
+  mode: convex_gjk
+  # 原生窄相位保留上游AABB/OBB与屏障证书；python可对照上游批量GJK。
+  # 两者检查相同完整凸包、部件对和数值余量；缺少原生库时明确报错。
+  backend: native
+  clearance_mm: 0.0
+sphere_envelope:
+  # 对整个凸体三维递归切分，不是只沿一条轴做薄片。
+  maximum_radius_mm: 18.0
+  # 包含 float32 球坐标转换的微小向外裕量，也用于凸包自碰撞数值保护；不能用于收缩模型。
+  outward_margin_mm: 0.001
+  relative_volume_tolerance: 1.0e-8
+query:
+  point_voxel_size_mm: 5.0
+  # 机械臂本体加去除前端检测圆柱后的剩余刀具对点云、检测桌面和静态障碍逐状态查询覆盖切割/衔接 TrajP；
+  # 空驶核心额外查询包含两段刀具的完整模型。
+  max_joint_batch_size: 64
+  # 搜索阶段球外增加的障碍代价激活距离；最终轨迹仍用原保守球模型检测穿透。
+  planning_clearance_mm: 3.0
+phase_policy:
+  # 复算并核对真实几何路径，按实际融合锚点排除头尾衔接；不按时间比例裁剪。
+  mode: travel_core_excluding_blends
+  # 接触工艺允许第二段前端检测圆柱进入工件；切割/衔接段检查本体加其余刀具，
+  # report_only 额外统计前端圆柱点数，空驶核心查询含刀具完整模型。
+  tip_cylinder_policy: report_only
+  # 点云圆柱检测只覆盖刀具第二段最前端的轴向长度，单位 mm；不能超过 tool.yaml 中第二段长度。
+  tip_cylinder_detection_length_mm: 60.0
+  # reject_at_threshold 模式下，第二段闭合圆柱内的处理后平移点数 >= 此值即拒绝；
+  # 使用原点云而非占据体素。
+  # 当前值为仿真调参测试值，正式使用前必须基于现场点云重新标定。
+  tip_cylinder_rejection_point_count: 1000
+static_prefilter:
+  # J1~J3少量原球对固定box的可靠拒绝预筛；未知仍调用原完整cuRobo。
+  # 全格位移界成立才缓存证书；最终0mm查询不复用规则。
+  spheres_per_link: 12
+  cell_width_deg: 2.0
+  cache_size: 4096
+  numerical_margin_mm: 0.01
+allowed_contacts:
+  # 只允许固定底座与 z=0 安装支座的接触，base 对 J1~J6 仍检测。
+  - robot_link: base_link
+    obstacle: base
+    reason: fixed_mount

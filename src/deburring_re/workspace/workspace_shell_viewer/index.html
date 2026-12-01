@@ -1,0 +1,36 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>A12 · 半透明可达工作空间</title>
+<style>
+:root{font-family:system-ui,-apple-system,"Noto Sans CJK SC",sans-serif;color:#24384b;background:#f1f5f8;font-size:14px}*{box-sizing:border-box}body{margin:0;padding:24px;max-width:2000px;margin-inline:auto}h1{font-size:27px;margin:0 0 7px}h2{font-size:16px;margin:0}.sub,.caption{color:#657b8d;line-height:1.65}.cards{display:flex;gap:12px;margin:18px 0;flex-wrap:wrap}.card{background:white;border:1px solid #dce6ed;border-radius:10px;padding:12px 18px;flex:1;min-width:155px}.card span{font-size:12px;color:#6e8597}.card strong{display:block;font-size:24px;margin-top:5px}.controls,.panel{background:white;border:1px solid #dce6ed;border-radius:12px}.controls{padding:14px 16px;display:flex;gap:16px;align-items:center;flex-wrap:wrap}label{display:flex;align-items:center;gap:7px}select,button,input[type=number]{font:inherit;color:inherit;background:white;border:1px solid #cbd8e2;border-radius:5px;padding:6px 8px}button{cursor:pointer}input[type=range]{accent-color:#3aaac1}.slices{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;background:white;border:1px solid #dce6ed;border-radius:12px;padding:14px 16px;margin-top:10px}.slice{display:flex;align-items:center;gap:9px}.slice input[type=range]{min-width:65px;flex:1}.slice output{width:65px;text-align:right;font-variant-numeric:tabular-nums}.x{color:#c65051}.y{color:#2e966e}.z{color:#377ec2}.status{color:#698091;font-size:12px;min-height:18px;margin:10px 3px}.grid{display:grid;grid-template-columns:minmax(0,1.9fr) minmax(360px,1fr);gap:16px}.panel{min-width:0;overflow:hidden}.panelHead{display:flex;align-items:center;gap:12px;padding:16px 18px 0}.panelHead h2{margin-right:auto}#workspaceShellPlot{height:760px;width:100%}#sliceCapabilityPlot{height:370px;width:100%}.caption{font-size:12px;padding:0 18px 15px}.query{padding:6px 18px 12px;display:flex;align-items:center;gap:8px;flex-wrap:wrap}.query input{width:76px}.query label{gap:4px}.metrics{padding:0 18px 14px}table{border-collapse:collapse;width:100%;font-size:12px}td{padding:6px 3px;border-bottom:1px solid #edf2f5}td:last-child{text-align:right;font-variant-numeric:tabular-nums}.note{margin-top:14px;background:#e8f2f6;padding:12px 18px;border-radius:10px;color:#506d80;font-size:12px;line-height:1.75}.note p{margin:4px 0}.hint{padding:0 18px;color:#628091;font-size:12px;line-height:1.65;min-height:38px}a{color:#267a98}@media(max-width:1050px){body{padding:12px}.grid{grid-template-columns:1fr}.slices{grid-template-columns:1fr}#workspaceShellPlot{height:650px}}
+</style>
+<script>__PLOTLY__</script>
+</head>
+<body>
+<h1>A12 · 半透明可达工作空间</h1>
+<div class="sub">浅青色空间外壳 · 内部机械臂与基座 XYZ 轴 · 移动切片查询局部可操作度</div>
+<div class="cards" id="cards"></div>
+<div class="controls">
+<label>空间表面 <select id="shellMode"><option value="closed">保护空洞的局部闭运算外壳</option><option value="raw">原始采样占据表面对照</option></select></label>
+<label>外壳透明度 <input type="range" id="shellOpacity" min="0.15" max="0.25" step="0.01" value="0.20"><output id="opacityLabel">0.20</output></label>
+<label>切片透明度 <input type="range" id="sliceOpacity" min="0.20" max="0.95" step="0.05" value="0.65"><output id="sliceOpacityLabel">0.65</output></label>
+<label><input type="checkbox" id="showHigh">高可操作度区域（最佳 ρ ≥ <select id="highThreshold"><option value="0.10">0.10</option><option value="0.15" selected>0.15</option><option value="0.20">0.20</option></select>）</label>
+<label>切片统计 <select id="aggregateMode"><option value="best">最佳 ρ</option><option value="mean">平均 ρ</option><option value="worst">最差 ρ</option></select></label>
+<button id="resetCamera">重置视角</button><button id="exportImage">导出当前图 PNG</button>
+</div>
+<div class="slices">
+<div class="slice"><label class="x"><input type="checkbox" id="enableX">X 切片</label><input type="range" id="sliceX" aria-label="X切片位置"><output id="labelX"></output></div>
+<div class="slice"><label class="y"><input type="checkbox" id="enableY">Y 切片</label><input type="range" id="sliceY" aria-label="Y切片位置"><output id="labelY"></output></div>
+<div class="slice"><label class="z"><input type="checkbox" id="enableZ" checked>Z 切片</label><input type="range" id="sliceZ" aria-label="Z切片位置"><output id="labelZ"></output></div>
+</div>
+<div class="status" id="workspaceStatus"></div>
+<div class="grid">
+<section class="panel"><div class="panelHead"><h2>Reachability Workspace</h2></div><div id="workspaceShellPlot"></div><div class="caption">外壳不按 ρ 着色；彩色截面来自实际命中的50 mm体素，灰色小片是闭运算补齐，ρ未知。可同时显示三个切面。拖动旋转、滚轮缩放，点击截面查询。内部机械臂是所选体素中真实采样姿态的简化连杆示意。</div></section>
+<section class="panel"><div class="panelHead"><h2>截面与局部能力</h2><label>查看 <select id="detailAxis"><option>X</option><option>Y</option><option selected>Z</option></select></label></div><div id="sliceCapabilityPlot"></div><div class="query"><label>X <input type="number" id="queryX" step="50"></label><label>Y <input type="number" id="queryY" step="50"></label><label>Z <input type="number" id="queryZ" step="50"></label><button id="queryPoint">查询 / mm</button></div><div class="query"><label>机械臂姿态 <select id="poseKind"><option value="best">实际最佳采样姿态</option><option value="worst">实际最差采样姿态</option></select></label></div><p class="hint" id="selectionNote"></p><div class="metrics"><table id="selectedMetrics"></table></div></section>
+</div>
+<div class="note"><p><strong>原始数据保留：</strong><span id="samplingNote"></span>。ρ = σ<sub>min</sub>/σ<sub>max</sub>，归一化雅可比为 [J<sub>v</sub>/L ; J<sub>ω</sub>]，L = 1000 mm；颜色上限固定0.25，红色接近奇异、绿色较均衡。平均ρ不对应某个独立姿态。</p><p><strong>外壳估计：</strong><span id="morphologyNote"></span>。补齐只用于空间外观，不补造能力值；可随时切换原始表面。空白表示没有采样证据，不能证明物理不可达；较大空洞及内部边界保留。此图沿用原图的关节限位和本体/新工具自碰撞范围，未加入工件、桌面或固定环境碰撞，也未验证修边完整路径。</p><p><a href="README.md">数据与范围说明</a> · <a href="summary.json">生成参数及来源</a> · <a href="occupancy.npz">占据矩阵</a> · <a href="meshes.npz">三角网格</a> · <a href="local_capability.npz">原始局部能力数据</a></p></div>
+<script>const WORKSPACE_SHELL_DATA=__DATA__;</script>
+<script>__VIEWER__</script>
+</body></html>

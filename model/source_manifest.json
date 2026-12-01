@@ -1,0 +1,1040 @@
+{
+  "schema_version": 1,
+  "resources": [
+    {
+      "path_workspace": "traj_workflow/deburring/test_data/20261106_163218_950113/Output/raw/20261106_163218_950113/image.png",
+      "size_bytes": 5017262,
+      "sha256": "1818992134f3674892b1ec6d27dc99aa8936ff752f27a02c8d21091f786a598a"
+    },
+    {
+      "path_workspace": "traj_workflow/deburring/test_data/20261106_163218_950113/Output/raw/20261106_163218_950113/points_mm.npy",
+      "size_bytes": 120324224,
+      "sha256": "10905cd127053d161d8035c8999553f8510ecc5e678a59076be9b37b21e72d81"
+    },
+    {
+      "path_workspace": "traj_workflow/deburring/test_data/20261106_163218_950113/Output/raw/20261106_163218_950113/metadata.json",
+      "size_bytes": 2792,
+      "sha256": "80a79887768d16668d43e01f6c78f770e674598d56c512958a0535a245f19de0"
+    },
+    {
+      "path_workspace": "traj_workflow/deburring/ai_trim_curobo_latest/config/trim_plan.yaml",
+      "size_bytes": 15901,
+      "sha256": "6a7b22e7d59513c01ac0603a99b4b43cdd055e350d16ff9e7876e89b8af62a8c"
+    },
+    {
+      "path_workspace": "traj_workflow/deburring/ai_trim_curobo_latest/config/tool.yaml",
+      "size_bytes": 860,
+      "sha256": "22a496667051c9d043e4ac8d9aedb7d345df592f6a81a948b01c67abf3ec6332"
+    },
+    {
+      "path_workspace": "traj_workflow/deburring/ai_trim_curobo_latest/config/transforms.yaml",
+      "size_bytes": 446,
+      "sha256": "3294cd8ae6140b7339402ab87cf087155559aece2a200150d221f016bf8e1a41"
+    },
+    {
+      "path_workspace": "traj_workflow/deburring/ai_trim_curobo_latest/config/environment_obstacles.yaml",
+      "size_bytes": 1826,
+      "sha256": "f024484f5d2d49e8369dec4e6d822fca9d2b2b367a15a82bedd0759c0b2ed729"
+    },
+    {
+      "path_workspace": "traj_workflow/deburring/ai_trim_curobo_latest/config/curobo_collision.yaml",
+      "size_bytes": 2799,
+      "sha256": "9edc777d3e4b5bd163d9017dfd2275c07d867c6899921db57f40988155bf2768"
+    },
+    {
+      "path_workspace": "traj_workflow/deburring/ai_trim_curobo_latest/config/trim_common.yaml",
+      "size_bytes": 452,
+      "sha256": "463d3e2d8c0886f688f765b5e58f5e83676f99333efad9e559dfd0837a95df00"
+    },
+    {
+      "path_workspace": "traj_workflow/deburring/ai_trim_curobo_latest/config/jaka_a12_limits.yaml",
+      "size_bytes": 526,
+      "sha256": "92615b968e17e1841da22ca06783432a77deb2bb36441b2d81f632caffbdb0c7"
+    },
+    {
+      "path_workspace": "traj_workflow/deburring/ai_trim_curobo_latest/config/pointdino.yaml",
+      "size_bytes": 3090,
+      "sha256": "0bfb8ca7eed1b9f268dcfee557a8d35a279d5ca8c964721543e2e6a9f5681b67"
+    },
+    {
+      "path_workspace": "traj_workflow/deburring/ai_trim_curobo_latest/config/trim_pipeline.yaml",
+      "size_bytes": 651,
+      "sha256": "14b9cb746c1b7b57192bb94ad02a6b26a1bfd2a7d29312e7f823017746e348d1"
+    },
+    {
+      "path_workspace": "traj_workflow/deburring/ai_trim_curobo_latest/config/trim_pipeline_simulate.yaml",
+      "size_bytes": 1388,
+      "sha256": "be74034f46e2bfa1336134407aa9e0f37bdaef37300155a1837096ac916a44c0"
+    },
+    {
+      "path_workspace": "traj_workflow/deburring/ai_trim_curobo_latest/config/trim_execute.yaml",
+      "size_bytes": 1853,
+      "sha256": "fd996343208e02a633086d4123da139000750e9215e9efb5597cb3a6cb4ebd46"
+    },
+    {
+      "path_workspace": "CODE/deburring_re/config/scene.yaml",
+      "size_bytes": 1203,
+      "sha256": "506b79192dd9552aeca479ae9f1769e53e0be79d6594de9a088de04cca053ed4"
+    },
+    {
+      "path_workspace": "CODE/deburring_re/config/tool.yaml",
+      "size_bytes": 514,
+      "sha256": "1aa3edabcfce7fd7c36de80a74d4fadb51dcc86215fce02e8b7c4d3849d4d829"
+    },
+    {
+      "path_workspace": "CODE/deburring_re/src/deburring_re/preprocess/snapshot.py",
+      "size_bytes": 18564,
+      "sha256": "e5572bda5e857577c8790a217a4171e1844c89c0259513ecc80eeef5bda5b5b5"
+    },
+    {
+      "path_workspace": "traj_workflow/deburring/ai_trim_curobo_latest/pyproject.toml",
+      "size_bytes": 2347,
+      "sha256": "afff935c8eb362cfb14f10fbc1f11b37325c06cf5a5d53e803c106cb875cdee4"
+    },
+    {
+      "path_workspace": "traj_workflow/deburring/ai_trim_curobo_latest/uv.lock",
+      "size_bytes": 151482,
+      "sha256": "d8d993e0e1f34fa80869328f3adb295c60dc5407063e1e2472da146f421ab605"
+    },
+    {
+      "path_workspace": "traj_workflow/deburring/ai_trim_curobo_latest/data/description/jaka_a12.urdf",
+      "size_bytes": 9382,
+      "sha256": "717d8c5d799b30792eb46863b7b0fb0d625281d2f809a78c5190185d31d96356"
+    },
+    {
+      "path_workspace": "traj_workflow/deburring/ai_trim_curobo_latest/data/models/manifest.yaml",
+      "size_bytes": 436,
+      "sha256": "f809bd96d1986166dc29c20f99de04dc3b400bdb2aae7e2660b72bbf657d6e17"
+    },
+    {
+      "path_workspace": "traj_workflow/deburring/ai_trim_curobo_latest/data/models/best_point_f1@10px_epoch_95.pth",
+      "size_bytes": 195092633,
+      "sha256": "fee633efd91c30f4184aa11096257c2984425b710cd43ae4a7a31f3aa246d7d8"
+    },
+    {
+      "path_workspace": "traj_workflow/deburring/ai_trim_curobo_latest/src/ai_trim/execution/jaka_a12_runtime/jaka/linux/libjakakin.so",
+      "size_bytes": 79576,
+      "sha256": "00911d985d1e212b868e6f6d2f069185125b47fcb0e42fb7e23b86a04efb2ca1"
+    },
+    {
+      "path_workspace": "traj_workflow/deburring/ai_trim_curobo_latest/src/ai_trim/execution/jaka_a12_runtime/jaka/linux/libjakaAPI.so",
+      "size_bytes": 21359888,
+      "sha256": "710595d0ffaeb5914cad1c34bfb9744a725389896850e6f3c61878e1a905698e"
+    },
+    {
+      "path_workspace": "traj_workflow/deburring/IK/phi_ik-0.1.0-cp312-cp312-linux_x86_64.whl",
+      "size_bytes": 7458227,
+      "sha256": "d331a039bf315f49fd51d617df3021a08eece55f38077bcdbaa2c8acbf786c2b"
+    },
+    {
+      "path_workspace": "traj_workflow/deburring/ai_trim_curobo_latest/data/description/meshes/collision/J1.STL",
+      "size_bytes": 100084,
+      "sha256": "d5fde351da8c7ad6d405a12a6d8623f98261012d0623fb26f58e001c0c1d314f"
+    },
+    {
+      "path_workspace": "traj_workflow/deburring/ai_trim_curobo_latest/data/description/meshes/collision/J2.STL",
+      "size_bytes": 100084,
+      "sha256": "3ebfd113dd195c8258ee28a590c245d093ec7e8c7aa31c8e06b767b6d6adc43e"
+    },
+    {
+      "path_workspace": "traj_workflow/deburring/ai_trim_curobo_latest/data/description/meshes/collision/J3.STL",
+      "size_bytes": 100084,
+      "sha256": "2902fe13b54d644fafbf505f58e3c5fdbd15e25c32459ddd0e8afded0d0034bd"
+    },
+    {
+      "path_workspace": "traj_workflow/deburring/ai_trim_curobo_latest/data/description/meshes/collision/J4.STL",
+      "size_bytes": 87584,
+      "sha256": "1b424db7acdbc9374dcda3b8cccef975005853e133ae16fb6df6b499b209af0e"
+    },
+    {
+      "path_workspace": "traj_workflow/deburring/ai_trim_curobo_latest/data/description/meshes/collision/J5.STL",
+      "size_bytes": 97184,
+      "sha256": "0446342b84063f81bb54c037b9fda00febf99725c266336be2f73e90024a5e02"
+    },
+    {
+      "path_workspace": "traj_workflow/deburring/ai_trim_curobo_latest/data/description/meshes/collision/J6.STL",
+      "size_bytes": 81084,
+      "sha256": "daf8d2f23679e3b7511d2a7a4c8cd3f98cad8cd6fb5c6462d47fba570b702415"
+    },
+    {
+      "path_workspace": "traj_workflow/deburring/ai_trim_curobo_latest/data/description/meshes/collision/base_link.STL",
+      "size_bytes": 100084,
+      "sha256": "848f3e513ebec435afbcaf65e2474424e48bcd646bafd57d363f519bc5db17e1"
+    },
+    {
+      "path_workspace": "traj_workflow/deburring/ai_trim_curobo_latest/data/description/meshes/visual/J1.STL",
+      "size_bytes": 578584,
+      "sha256": "6af326b328570116b40569ee34eab43804a648d5f636628ff7fa817eb650647d"
+    },
+    {
+      "path_workspace": "traj_workflow/deburring/ai_trim_curobo_latest/data/description/meshes/visual/J2.STL",
+      "size_bytes": 3430384,
+      "sha256": "0aa4348a8040feede4557fb191c47aa3ba79b1f1faf5c38e14598a4de270faa5"
+    },
+    {
+      "path_workspace": "traj_workflow/deburring/ai_trim_curobo_latest/data/description/meshes/visual/J3.STL",
+      "size_bytes": 2565084,
+      "sha256": "21a58d5c05c0fed294124e3a3898a0d2a4fe41c8a07627d6c127f71ba53d0d67"
+    },
+    {
+      "path_workspace": "traj_workflow/deburring/ai_trim_curobo_latest/data/description/meshes/visual/J4.STL",
+      "size_bytes": 746684,
+      "sha256": "556fc824cb90be55185d87bb583ff0d0f142c2d8e9c4f6d3083d1eea495b58ca"
+    },
+    {
+      "path_workspace": "traj_workflow/deburring/ai_trim_curobo_latest/data/description/meshes/visual/J5.STL",
+      "size_bytes": 976384,
+      "sha256": "e4f4a200fc1aad0bd95f6d4cb794003f95fc29a0b1eafc80857c8936c94ad439"
+    },
+    {
+      "path_workspace": "traj_workflow/deburring/ai_trim_curobo_latest/data/description/meshes/visual/J6.STL",
+      "size_bytes": 2215684,
+      "sha256": "319256b957fd77ec5c960fb2c4311b7d500e37fb3abac7abcb01b66d54939181"
+    },
+    {
+      "path_workspace": "traj_workflow/deburring/ai_trim_curobo_latest/data/description/meshes/visual/base_link.STL",
+      "size_bytes": 1411984,
+      "sha256": "e9d83a8cb4917d5398edc02747369804679a07596ab6eb34becc5f35a804f658"
+    },
+    {
+      "path_workspace": "traj_workflow/deburring/ai_trim_curobo_latest/src/ai_trim/__init__.py",
+      "size_bytes": 1967,
+      "sha256": "bbdbe2133d19ab6c1e83131607d3896d74486fbb995ba123b8a053f9ed5e5c57"
+    },
+    {
+      "path_workspace": "traj_workflow/deburring/ai_trim_curobo_latest/src/ai_trim/calibration/__init__.py",
+      "size_bytes": 566,
+      "sha256": "620551109d4c49d70a745e8bae6f478abf2ae61e3dc07522144b20e9177eb102"
+    },
+    {
+      "path_workspace": "traj_workflow/deburring/ai_trim_curobo_latest/src/ai_trim/calibration/cgb035.py",
+      "size_bytes": 14167,
+      "sha256": "8b6d944bdf90e4197150bbfdbdbc48bb7d0de777f8388fc35816d05dc0145b31"
+    },
+    {
+      "path_workspace": "traj_workflow/deburring/ai_trim_curobo_latest/src/ai_trim/calibration/conveyor.py",
+      "size_bytes": 3940,
+      "sha256": "b92f719d17d43734f0c0509eab882fe2ee4f50648c8b757e3d383b559eb359be"
+    },
+    {
+      "path_workspace": "traj_workflow/deburring/ai_trim_curobo_latest/src/ai_trim/configuration/__init__.py",
+      "size_bytes": 2802,
+      "sha256": "ad15529042c8210adb1c529ba29341107f5ae2c893eace211b78b3c27d983077"
+    },
+    {
+      "path_workspace": "traj_workflow/deburring/ai_trim_curobo_latest/src/ai_trim/configuration/capture.py",
+      "size_bytes": 3225,
+      "sha256": "dcc6d0d051714e3cebb7c5500036e72337ccafe6a2d639ea7d18d4ec5e5dc50d"
+    },
+    {
+      "path_workspace": "traj_workflow/deburring/ai_trim_curobo_latest/src/ai_trim/configuration/cgb035.py",
+      "size_bytes": 8278,
+      "sha256": "ea61a4669981fc636ccdf24bbf60aa3a04e9c6703ea5d23038c3809d6423003f"
+    },
+    {
+      "path_workspace": "traj_workflow/deburring/ai_trim_curobo_latest/src/ai_trim/configuration/common.py",
+      "size_bytes": 6683,
+      "sha256": "89f37f4389e19c82793958ed14eedc0f90514a0f93c995c74da1895d339c6b53"
+    },
+    {
+      "path_workspace": "traj_workflow/deburring/ai_trim_curobo_latest/src/ai_trim/configuration/conveyor_measurement.py",
+      "size_bytes": 4110,
+      "sha256": "0dd50e542af61f4500495e85746b5dd007d1229b03378957bb411f780afc0d92"
+    },
+    {
+      "path_workspace": "traj_workflow/deburring/ai_trim_curobo_latest/src/ai_trim/configuration/curobo_collision.py",
+      "size_bytes": 9960,
+      "sha256": "73b1d075fb14c5fe050ab0f3737978de4d43068c3e6e0bbe37fcdf854ebe7606"
+    },
+    {
+      "path_workspace": "traj_workflow/deburring/ai_trim_curobo_latest/src/ai_trim/configuration/data_collection.py",
+      "size_bytes": 13420,
+      "sha256": "2cc13abfcaae926eb765b18535e8a24a1c3995d755d2afd4f67d0c02509baee8"
+    },
+    {
+      "path_workspace": "traj_workflow/deburring/ai_trim_curobo_latest/src/ai_trim/configuration/environment_obstacles.py",
+      "size_bytes": 7709,
+      "sha256": "8a758bee699214d8c84909de7533f7c61f485d8f1610e7fb6c2b58f92e8af9dc"
+    },
+    {
+      "path_workspace": "traj_workflow/deburring/ai_trim_curobo_latest/src/ai_trim/configuration/jaka_a12_limits.py",
+      "size_bytes": 4803,
+      "sha256": "22dd8124f1388a14b1e1c10aedcc07d2866e70dc40aee256c6dccf9c47eb030f"
+    },
+    {
+      "path_workspace": "traj_workflow/deburring/ai_trim_curobo_latest/src/ai_trim/configuration/model_assets.py",
+      "size_bytes": 5164,
+      "sha256": "c29a72637b2c497aa0ca4e598f9cc385d33347dabe8a2d528d737f200a512452"
+    },
+    {
+      "path_workspace": "traj_workflow/deburring/ai_trim_curobo_latest/src/ai_trim/configuration/motion_execution.py",
+      "size_bytes": 20252,
+      "sha256": "ab1e524948a1375c8807ac702e357059a1a729a7879c28aff43cec614eeae286"
+    },
+    {
+      "path_workspace": "traj_workflow/deburring/ai_trim_curobo_latest/src/ai_trim/configuration/motion_planning.py",
+      "size_bytes": 37943,
+      "sha256": "3e0cee86e7a05609769d26f56c1b5fd233b1ad8491c14ef45f145f5d92ff4c65"
+    },
+    {
+      "path_workspace": "traj_workflow/deburring/ai_trim_curobo_latest/src/ai_trim/configuration/offline_planning.py",
+      "size_bytes": 3231,
+      "sha256": "629686a9973807c64b2d49230b7f1e7f2ae60b26228f1b38392ccef9d151ea3d"
+    },
+    {
+      "path_workspace": "traj_workflow/deburring/ai_trim_curobo_latest/src/ai_trim/configuration/path_planning.py",
+      "size_bytes": 11555,
+      "sha256": "cacb4095a39d35f947db877eaa0873d90f0d5da8baa1ff4c609328a5fb1211e2"
+    },
+    {
+      "path_workspace": "traj_workflow/deburring/ai_trim_curobo_latest/src/ai_trim/configuration/tool_geometry.py",
+      "size_bytes": 4109,
+      "sha256": "2329623d58d2129b3ed02a22f9d4024c19ad804e6e5aa63a605bd49db4804d39"
+    },
+    {
+      "path_workspace": "traj_workflow/deburring/ai_trim_curobo_latest/src/ai_trim/configuration/tool_pose_planning.py",
+      "size_bytes": 5629,
+      "sha256": "17caadcb6ca82636754aa9487d964d850764351d57d881a3694f3223d0a0ea09"
+    },
+    {
+      "path_workspace": "traj_workflow/deburring/ai_trim_curobo_latest/src/ai_trim/configuration/transforms.py",
+      "size_bytes": 3263,
+      "sha256": "9c7ec1c262bcdb1ae102a9db27b4f0dac4224b875b751453d2c68b4c93ffd008"
+    },
+    {
+      "path_workspace": "traj_workflow/deburring/ai_trim_curobo_latest/src/ai_trim/configuration/trim_common.py",
+      "size_bytes": 2933,
+      "sha256": "ae908f816237f4aa6212f67136b3a1e3d3198d2d167d0222536f878ba4d92d45"
+    },
+    {
+      "path_workspace": "traj_workflow/deburring/ai_trim_curobo_latest/src/ai_trim/configuration/trim_pipeline.py",
+      "size_bytes": 17745,
+      "sha256": "67fc3cbe96a4afe82bd2268080a662d9817b65096720b62f962c2bf0e04a2408"
+    },
+    {
+      "path_workspace": "traj_workflow/deburring/ai_trim_curobo_latest/src/ai_trim/configuration/trim_plan.py",
+      "size_bytes": 37663,
+      "sha256": "7a4bc8dd4d60b98e8b4ab4b1bc6b72f6ac16c6aef2ca5d0aaea3960e3240c721"
+    },
+    {
+      "path_workspace": "traj_workflow/deburring/ai_trim_curobo_latest/src/ai_trim/contracts.py",
+      "size_bytes": 953,
+      "sha256": "886e6caefa0fe4fc82a11639afde0e916c854eaa83df5bd3f4168a14fb6a280e"
+    },
+    {
+      "path_workspace": "traj_workflow/deburring/ai_trim_curobo_latest/src/ai_trim/contracts_base.py",
+      "size_bytes": 147,
+      "sha256": "b9d67e48441c79d8b3edf9c6d2346ded8d4643ba5d5b3a9923f5205e257a529a"
+    },
+    {
+      "path_workspace": "traj_workflow/deburring/ai_trim_curobo_latest/src/ai_trim/contracts_capture.py",
+      "size_bytes": 15617,
+      "sha256": "b5d47dee7b7c1d76646ffe015b150a449e06b584efdaa548f94783fae9d073fe"
+    },
+    {
+      "path_workspace": "traj_workflow/deburring/ai_trim_curobo_latest/src/ai_trim/contracts_execution.py",
+      "size_bytes": 8114,
+      "sha256": "1ed718652e6283986a0da56501aaae13aa44c60306bc6f95dfa3aed2e0102871"
+    },
+    {
+      "path_workspace": "traj_workflow/deburring/ai_trim_curobo_latest/src/ai_trim/contracts_perception.py",
+      "size_bytes": 35132,
+      "sha256": "e53f986615de647138880f45bcd4026a0586a31052219ea860f53c5aa62dbab3"
+    },
+    {
+      "path_workspace": "traj_workflow/deburring/ai_trim_curobo_latest/src/ai_trim/contracts_planning.py",
+      "size_bytes": 17877,
+      "sha256": "9749ce64eed7f3a27e4749d394874f8facb89159e98b5673f073ddc6bd1e5536"
+    },
+    {
+      "path_workspace": "traj_workflow/deburring/ai_trim_curobo_latest/src/ai_trim/devices/__init__.py",
+      "size_bytes": 196,
+      "sha256": "6f2c982a292767d714e7ea1f7a32e1400a4b5c656bdae4fd63c345760ab405e4"
+    },
+    {
+      "path_workspace": "traj_workflow/deburring/ai_trim_curobo_latest/src/ai_trim/devices/mecheye.py",
+      "size_bytes": 4878,
+      "sha256": "26eba2413874a8fb8c52dc406d0c754acdc0a2b258ea84849e93424628fa8a14"
+    },
+    {
+      "path_workspace": "traj_workflow/deburring/ai_trim_curobo_latest/src/ai_trim/execution/__init__.py",
+      "size_bytes": 1194,
+      "sha256": "c669f2247f0b4a51593ac690192e1bfb06c30eddd6e9b9c11bba3d9c545c3fdb"
+    },
+    {
+      "path_workspace": "traj_workflow/deburring/ai_trim_curobo_latest/src/ai_trim/execution/base.py",
+      "size_bytes": 5123,
+      "sha256": "43f913eb9f264178a7195512b1bd7c412a45062ae5f02e5cf9a63ae92e38ff82"
+    },
+    {
+      "path_workspace": "traj_workflow/deburring/ai_trim_curobo_latest/src/ai_trim/execution/cartesian_feedback.py",
+      "size_bytes": 11018,
+      "sha256": "72ae45147fa6faa4cb0e726507d57ba4c163e41982cb0a044f81542ec755dce0"
+    },
+    {
+      "path_workspace": "traj_workflow/deburring/ai_trim_curobo_latest/src/ai_trim/execution/jaka_a12_runtime/__init__.py",
+      "size_bytes": 1044,
+      "sha256": "ab801f8550df761e87b5e1223e39cd0390d3ee4018bf9556dafcf1613d294eb5"
+    },
+    {
+      "path_workspace": "traj_workflow/deburring/ai_trim_curobo_latest/src/ai_trim/execution/jaka_a12_runtime/controllers/__init__.py",
+      "size_bytes": 260,
+      "sha256": "084e565f420354381dcb8b7a41d98613876e95b65dba69572b2ec011e4aae32e"
+    },
+    {
+      "path_workspace": "traj_workflow/deburring/ai_trim_curobo_latest/src/ai_trim/execution/jaka_a12_runtime/controllers/toppra.py",
+      "size_bytes": 173,
+      "sha256": "3d4b2e9e2599dcdd48903d145fcc68af6a14e693ccaff1e16997815c53bcf8ee"
+    },
+    {
+      "path_workspace": "traj_workflow/deburring/ai_trim_curobo_latest/src/ai_trim/execution/jaka_a12_runtime/controllers/toppra_ik_continuation.py",
+      "size_bytes": 23622,
+      "sha256": "e7a4e41878cfe16fdf8bf69a8b30a374108b625a99a23886735db3768b6d5451"
+    },
+    {
+      "path_workspace": "traj_workflow/deburring/ai_trim_curobo_latest/src/ai_trim/execution/jaka_a12_runtime/controllers/toppra_ik_diagnostics.py",
+      "size_bytes": 4820,
+      "sha256": "9ceb96c83c1d32f74c5fd628c819c13513ef6a7be600f6f866e4c4be75c7f20d"
+    },
+    {
+      "path_workspace": "traj_workflow/deburring/ai_trim_curobo_latest/src/ai_trim/execution/jaka_a12_runtime/controllers/toppra_ik_graph.py",
+      "size_bytes": 37783,
+      "sha256": "4c9e7544c5ae60714bab0eeb7d7ef8de4e6c1b3752258f8549184deb2aec44f3"
+    },
+    {
+      "path_workspace": "traj_workflow/deburring/ai_trim_curobo_latest/src/ai_trim/execution/jaka_a12_runtime/controllers/toppra_ik_lazy_graph.py",
+      "size_bytes": 19985,
+      "sha256": "e60915b443f792feb24c204c34515abe6457b8d726111e402180f5b9035f5ea4"
+    },
+    {
+      "path_workspace": "traj_workflow/deburring/ai_trim_curobo_latest/src/ai_trim/execution/jaka_a12_runtime/controllers/toppra_ik_native.py",
+      "size_bytes": 16723,
+      "sha256": "b8bc80e0b2fa27d7e47e321a5701fd00306d3fd9f770f6a8b6b481454c02be12"
+    },
+    {
+      "path_workspace": "traj_workflow/deburring/ai_trim_curobo_latest/src/ai_trim/execution/jaka_a12_runtime/controllers/toppra_ik_path.py",
+      "size_bytes": 37634,
+      "sha256": "51191f19fcb3ce35e68e3a2fd8fab3a15b0e9dd3261fdba889c848c0deec930a"
+    },
+    {
+      "path_workspace": "traj_workflow/deburring/ai_trim_curobo_latest/src/ai_trim/execution/jaka_a12_runtime/controllers/toppra_ik_scoring.py",
+      "size_bytes": 3071,
+      "sha256": "e4e3e1f08748c9cf48e14cbb7e4807605f2c64eee57dcba58448750bbcb98515"
+    },
+    {
+      "path_workspace": "traj_workflow/deburring/ai_trim_curobo_latest/src/ai_trim/execution/jaka_a12_runtime/controllers/toppra_ik_shared.py",
+      "size_bytes": 2033,
+      "sha256": "6dbb113a98ced39c4a9782b4fbc858d8a92fe6dd007364cf97e812fb2971ffa7"
+    },
+    {
+      "path_workspace": "traj_workflow/deburring/ai_trim_curobo_latest/src/ai_trim/execution/jaka_a12_runtime/controllers/toppra_local_repair.py",
+      "size_bytes": 14178,
+      "sha256": "b5615d07db9b1d4c12683c6b572be49d86a5be5785b54c29b5a31879e59f159f"
+    },
+    {
+      "path_workspace": "traj_workflow/deburring/ai_trim_curobo_latest/src/ai_trim/execution/jaka_a12_runtime/controllers/toppra_planner.py",
+      "size_bytes": 357,
+      "sha256": "ec4c5e46ea06a8bac6976f14b29fc9d0bf59fb7cea896b22ba681a2296cfd198"
+    },
+    {
+      "path_workspace": "traj_workflow/deburring/ai_trim_curobo_latest/src/ai_trim/execution/jaka_a12_runtime/controllers/toppra_planner_core.py",
+      "size_bytes": 20480,
+      "sha256": "1134c9867dc60ee7594fa521ff8af2a31b1296f28f94cfb88946472ef9f280f7"
+    },
+    {
+      "path_workspace": "traj_workflow/deburring/ai_trim_curobo_latest/src/ai_trim/execution/jaka_a12_runtime/controllers/toppra_planner_trajectory.py",
+      "size_bytes": 65121,
+      "sha256": "932ea38a680f8a0dc3f203617e349316b68c012d64e182653bf08c558a23950b"
+    },
+    {
+      "path_workspace": "traj_workflow/deburring/ai_trim_curobo_latest/src/ai_trim/execution/jaka_a12_runtime/controllers/toppra_trajectory_geometry.py",
+      "size_bytes": 18620,
+      "sha256": "9a09c170cbea04289f646ffd3af9f5df9156b267310781beb8f76701aba8cc84"
+    },
+    {
+      "path_workspace": "traj_workflow/deburring/ai_trim_curobo_latest/src/ai_trim/execution/jaka_a12_runtime/controllers/toppra_trajectory_sampling.py",
+      "size_bytes": 28527,
+      "sha256": "069ac42d5ca9e5ad5ffb4801288a8f165db706b831ef6deea918aa8a2d6a6e90"
+    },
+    {
+      "path_workspace": "traj_workflow/deburring/ai_trim_curobo_latest/src/ai_trim/execution/jaka_a12_runtime/controllers/toppra_types.py",
+      "size_bytes": 15583,
+      "sha256": "43dd89ab5e419d3ff18a46b726779d8f31933b82940c532ca985b2820cc2039c"
+    },
+    {
+      "path_workspace": "traj_workflow/deburring/ai_trim_curobo_latest/src/ai_trim/execution/jaka_a12_runtime/errors.py",
+      "size_bytes": 1959,
+      "sha256": "6ae400a17a129b5f07f68afb8d0a5ad9802d2f7422a89fe1199e69013916bec4"
+    },
+    {
+      "path_workspace": "traj_workflow/deburring/ai_trim_curobo_latest/src/ai_trim/execution/jaka_a12_runtime/jaka/__init__.py",
+      "size_bytes": 245,
+      "sha256": "a5d0e4c1433e98d27d387678e9131e5201d01ab4ebc08a720bff94d0def966ba"
+    },
+    {
+      "path_workspace": "traj_workflow/deburring/ai_trim_curobo_latest/src/ai_trim/execution/jaka_a12_runtime/jaka/device.py",
+      "size_bytes": 33360,
+      "sha256": "c5364ff46f50b2caab00643250ff1de53de158088debd9bec159bbdcce4719e1"
+    },
+    {
+      "path_workspace": "traj_workflow/deburring/ai_trim_curobo_latest/src/ai_trim/execution/jaka_a12_runtime/jaka/error_codes.py",
+      "size_bytes": 17764,
+      "sha256": "1fe8d3d7eeb66402ae73159b0a314e5d4dac35e101660ddc7cf3b1a3e7557753"
+    },
+    {
+      "path_workspace": "traj_workflow/deburring/ai_trim_curobo_latest/src/ai_trim/execution/jaka_a12_runtime/jaka/kinematics.py",
+      "size_bytes": 5790,
+      "sha256": "f44684244d3ef97e6e7d47e3522e54aa33c495ef115f34743fc7f2a8cc2fb876"
+    },
+    {
+      "path_workspace": "traj_workflow/deburring/ai_trim_curobo_latest/src/ai_trim/execution/jaka_a12_runtime/jaka/local_kinematics.py",
+      "size_bytes": 2978,
+      "sha256": "92e4d874de67e676ef69acfd4b2c10cf1a54b9afe913981174618ec0710b4983"
+    },
+    {
+      "path_workspace": "traj_workflow/deburring/ai_trim_curobo_latest/src/ai_trim/execution/jaka_a12_runtime/models.py",
+      "size_bytes": 12485,
+      "sha256": "291737bcfc8a48a34aaa36bdeb944c2cd9b2361f1c633acef947543499c72072"
+    },
+    {
+      "path_workspace": "traj_workflow/deburring/ai_trim_curobo_latest/src/ai_trim/execution/jaka_a12_traj_p.py",
+      "size_bytes": 8121,
+      "sha256": "900f7b744e3d4a8f0ea4027c80b8f80f4837487624f85160743dca79df5b900a"
+    },
+    {
+      "path_workspace": "traj_workflow/deburring/ai_trim_curobo_latest/src/ai_trim/execution/jaka_a12_traj_p_execution.py",
+      "size_bytes": 41615,
+      "sha256": "dce9dde14ae62ce9e8a6ee60a581b1d524ec1dda86c96c8a1763a52a4c33a6d6"
+    },
+    {
+      "path_workspace": "traj_workflow/deburring/ai_trim_curobo_latest/src/ai_trim/execution/jaka_a12_traj_p_helpers.py",
+      "size_bytes": 25954,
+      "sha256": "6ce5f16e85d7c1b52b44fdebd5a705d028c9f3e36bdac5330342502c3470d44f"
+    },
+    {
+      "path_workspace": "traj_workflow/deburring/ai_trim_curobo_latest/src/ai_trim/execution/jaka_a12_traj_p_movej.py",
+      "size_bytes": 7372,
+      "sha256": "59573c9a248005f23bcad9632375ec177ed8aa91339d98ba6559c2945b6fbb45"
+    },
+    {
+      "path_workspace": "traj_workflow/deburring/ai_trim_curobo_latest/src/ai_trim/execution/jaka_a12_traj_p_planning.py",
+      "size_bytes": 27082,
+      "sha256": "6ce33d9cdd50bb406a7a7780fa2baa05db37a5f62b5ea2e5234ea5edd5399a8c"
+    },
+    {
+      "path_workspace": "traj_workflow/deburring/ai_trim_curobo_latest/src/ai_trim/execution/jaka_a12_traj_p_types.py",
+      "size_bytes": 1897,
+      "sha256": "557886c87c0754508cc89a8b06d32be60d98557e68fe81dbb706a74225884374"
+    },
+    {
+      "path_workspace": "traj_workflow/deburring/ai_trim_curobo_latest/src/ai_trim/execution/joint_feedback.py",
+      "size_bytes": 11376,
+      "sha256": "5bb3dabaca5c7841065828b29d74e0cb58e6e05758e9a3d302e5668de5227471"
+    },
+    {
+      "path_workspace": "traj_workflow/deburring/ai_trim_curobo_latest/src/ai_trim/execution/local_planning.py",
+      "size_bytes": 8331,
+      "sha256": "0e4b1a0b6a5b6320ae5969e9f8405513ac6f6e94bcd6cc8d08f052c45a440f81"
+    },
+    {
+      "path_workspace": "traj_workflow/deburring/ai_trim_curobo_latest/src/ai_trim/execution/trim_executor.py",
+      "size_bytes": 14186,
+      "sha256": "e2775d6d6a7d9a83b7bb36cf66a46ac1d5acdb95a15bf1e6e52834f686420c0a"
+    },
+    {
+      "path_workspace": "traj_workflow/deburring/ai_trim_curobo_latest/src/ai_trim/geometry/__init__.py",
+      "size_bytes": 1113,
+      "sha256": "b6e82541e3dd26e6bde251ab8feefa867093048c631b87cb2e9c360fba50aa7c"
+    },
+    {
+      "path_workspace": "traj_workflow/deburring/ai_trim_curobo_latest/src/ai_trim/geometry/rotations.py",
+      "size_bytes": 1856,
+      "sha256": "f9584d1232b1cc19e680d1a210cb4460a2a642d7521644699813f746c8f02134"
+    },
+    {
+      "path_workspace": "traj_workflow/deburring/ai_trim_curobo_latest/src/ai_trim/geometry/tool_mount.py",
+      "size_bytes": 5546,
+      "sha256": "7785f725522fda6d9f13ca95a1ff9b2b092808530a0789a7505bcedb6e75fc88"
+    },
+    {
+      "path_workspace": "traj_workflow/deburring/ai_trim_curobo_latest/src/ai_trim/geometry/tool_pose.py",
+      "size_bytes": 46130,
+      "sha256": "6b7dc79804ff7b76e3d4583c170148f1285ed06a8a8a04b7cf837efce68b9b55"
+    },
+    {
+      "path_workspace": "traj_workflow/deburring/ai_trim_curobo_latest/src/ai_trim/geometry/tool_pose_base.py",
+      "size_bytes": 8537,
+      "sha256": "f19f463bc0d32da6dbf8aaa048ead9e2da77bdc8fcef759c78ddfc0fc4d2491a"
+    },
+    {
+      "path_workspace": "traj_workflow/deburring/ai_trim_curobo_latest/src/ai_trim/geometry/tool_pose_smoothing.py",
+      "size_bytes": 11353,
+      "sha256": "34d6f932ee9a6abfb43c47e78af1e83e8197bfb6f880dfff3b3ab56d5d072d6f"
+    },
+    {
+      "path_workspace": "traj_workflow/deburring/ai_trim_curobo_latest/src/ai_trim/geometry/transforms.py",
+      "size_bytes": 2109,
+      "sha256": "e453c0e5c6ba7dc4a3f938f8e1ea717d176e1299f9bc2360a7af9cdc5f81a084"
+    },
+    {
+      "path_workspace": "traj_workflow/deburring/ai_trim_curobo_latest/src/ai_trim/io/__init__.py",
+      "size_bytes": 336,
+      "sha256": "9dfd8f9e83ae2ea9ec8c25d66e5470f70f62a4c59eb4f4849e3537818d01b720"
+    },
+    {
+      "path_workspace": "traj_workflow/deburring/ai_trim_curobo_latest/src/ai_trim/io/capture_store.py",
+      "size_bytes": 5807,
+      "sha256": "6f6b69dbbc468e1552c160d93c6e074b57647f3678ed8875359a2bf44ff3adcb"
+    },
+    {
+      "path_workspace": "traj_workflow/deburring/ai_trim_curobo_latest/src/ai_trim/io/image.py",
+      "size_bytes": 2823,
+      "sha256": "e18492aad21532ff237dca1b5b7c76a229b25ceb52ed5475ebd6ffed5d041470"
+    },
+    {
+      "path_workspace": "traj_workflow/deburring/ai_trim_curobo_latest/src/ai_trim/paths.py",
+      "size_bytes": 1918,
+      "sha256": "fad18d59ff3b5ebc8b289f7116689c7ca09c406138e6cf42f5ffccba2c1acb4a"
+    },
+    {
+      "path_workspace": "traj_workflow/deburring/ai_trim_curobo_latest/src/ai_trim/perception/__init__.py",
+      "size_bytes": 1630,
+      "sha256": "0cc7d10049bebca21b60d75289f0810b00d5cffb69fe129fe9e5b69f45b7633d"
+    },
+    {
+      "path_workspace": "traj_workflow/deburring/ai_trim_curobo_latest/src/ai_trim/perception/flash_contours.py",
+      "size_bytes": 12818,
+      "sha256": "622821a6ebd6dce82f7e994e52471c4d3f8b1bed3b4fba9125496944e5ce5a4e"
+    },
+    {
+      "path_workspace": "traj_workflow/deburring/ai_trim_curobo_latest/src/ai_trim/perception/path_fitting.py",
+      "size_bytes": 12478,
+      "sha256": "368b76ce9b58ed49ac25e77810a047c8883228de5e292f620d92f7a801e418fd"
+    },
+    {
+      "path_workspace": "traj_workflow/deburring/ai_trim_curobo_latest/src/ai_trim/perception/pipeline.py",
+      "size_bytes": 16514,
+      "sha256": "d912a8db0e98b598763ec3147b51e3f6f88a5a4077b5f8a4541cbc50cf7d72e6"
+    },
+    {
+      "path_workspace": "traj_workflow/deburring/ai_trim_curobo_latest/src/ai_trim/perception/pipeline_factory.py",
+      "size_bytes": 2855,
+      "sha256": "e2b9470f2a81680c3c5771c81d5c03effe7b445aff964e0764e7a39a1fc18382"
+    },
+    {
+      "path_workspace": "traj_workflow/deburring/ai_trim_curobo_latest/src/ai_trim/perception/pipeline_helpers.py",
+      "size_bytes": 22515,
+      "sha256": "9261a06cd5c5b097a1dd6479fb565949f70a51962f5acd8061e3aedf693341ab"
+    },
+    {
+      "path_workspace": "traj_workflow/deburring/ai_trim_curobo_latest/src/ai_trim/perception/pipeline_inference.py",
+      "size_bytes": 50496,
+      "sha256": "e41e2162e0de6bb9d6a5721a9b604fbb38b736ef99df66b7c86096b7d3c58bde"
+    },
+    {
+      "path_workspace": "traj_workflow/deburring/ai_trim_curobo_latest/src/ai_trim/perception/pipeline_region.py",
+      "size_bytes": 15632,
+      "sha256": "84c28a1d5903e09d450780f35029f971f7ed1311806b599f02e5d9b4177fa84d"
+    },
+    {
+      "path_workspace": "traj_workflow/deburring/ai_trim_curobo_latest/src/ai_trim/perception/pipeline_types.py",
+      "size_bytes": 3715,
+      "sha256": "c29a554d3ac03bbed4bcfc9cb2f63958cac292dc41a98d9be571c80647d2c35c"
+    },
+    {
+      "path_workspace": "traj_workflow/deburring/ai_trim_curobo_latest/src/ai_trim/performance.py",
+      "size_bytes": 5262,
+      "sha256": "e9896d7ff4dfc6884da802afeeb84b2045d790bcda3f4a69781c9394d09bc0da"
+    },
+    {
+      "path_workspace": "traj_workflow/deburring/ai_trim_curobo_latest/src/ai_trim/planning/__init__.py",
+      "size_bytes": 1213,
+      "sha256": "423edb990af8bb1e0ae7818b2dbad944116b1e0095bf9a2754d8f2da301fa43f"
+    },
+    {
+      "path_workspace": "traj_workflow/deburring/ai_trim_curobo_latest/src/ai_trim/planning/base.py",
+      "size_bytes": 2067,
+      "sha256": "0aad97c1880075a6e3fd26c4b377047cc0ae861208fa6e60d596c41f6ba19741"
+    },
+    {
+      "path_workspace": "traj_workflow/deburring/ai_trim_curobo_latest/src/ai_trim/planning/cartesian_joint_path.py",
+      "size_bytes": 9260,
+      "sha256": "c2a2b79dc6b205304ed30214cdb3ef2c573248d225298305299d22fa497d8efb"
+    },
+    {
+      "path_workspace": "traj_workflow/deburring/ai_trim_curobo_latest/src/ai_trim/planning/cartesian_utils.py",
+      "size_bytes": 24160,
+      "sha256": "8aca6ef62d7aed54b0be1512d6c7367bc55f38d06be571213f69922ea09eff12"
+    },
+    {
+      "path_workspace": "traj_workflow/deburring/ai_trim_curobo_latest/src/ai_trim/planning/collision/__init__.py",
+      "size_bytes": 1501,
+      "sha256": "7abae2196619b13c917abf708c0a5503710233a67af732dc0efb929087ebeaba"
+    },
+    {
+      "path_workspace": "traj_workflow/deburring/ai_trim_curobo_latest/src/ai_trim/planning/collision/curobo_scene.py",
+      "size_bytes": 27350,
+      "sha256": "a01bf4d9b131d99e0910333bc240b8d265e6e4865df3c547b16ecb42d94e2613"
+    },
+    {
+      "path_workspace": "traj_workflow/deburring/ai_trim_curobo_latest/src/ai_trim/planning/collision/ik_gate.py",
+      "size_bytes": 16486,
+      "sha256": "19b89b5ceb12ef3da19362bfeb2917880d6857839dbd0ef917f49251034a6765"
+    },
+    {
+      "path_workspace": "traj_workflow/deburring/ai_trim_curobo_latest/src/ai_trim/planning/collision/ik_policy.py",
+      "size_bytes": 69982,
+      "sha256": "f721cc25c98ea4fd5762636835cf6c0b833fdd608aae66ffde4b7d9531762ebd"
+    },
+    {
+      "path_workspace": "traj_workflow/deburring/ai_trim_curobo_latest/src/ai_trim/planning/collision/joint_barriers.py",
+      "size_bytes": 10812,
+      "sha256": "7b2591a92e863109297c05a5d86568b9760743348863d99e4ac50292683db582"
+    },
+    {
+      "path_workspace": "traj_workflow/deburring/ai_trim_curobo_latest/src/ai_trim/planning/collision/native_gjk.py",
+      "size_bytes": 4885,
+      "sha256": "bbcd5bfcca45d66e2d91e114e8362653bfbd66182d207797c36d80bb46fe10a3"
+    },
+    {
+      "path_workspace": "traj_workflow/deburring/ai_trim_curobo_latest/src/ai_trim/planning/collision/phase_replay.py",
+      "size_bytes": 8960,
+      "sha256": "a0126fc9d13667e4473c1deedc2a5979850d6022e804356dcb32602fab7669f8"
+    },
+    {
+      "path_workspace": "traj_workflow/deburring/ai_trim_curobo_latest/src/ai_trim/planning/collision/point_cloud_mesh.py",
+      "size_bytes": 4023,
+      "sha256": "ba884bb367c6f2450fd62808071a80ba6a6fb196d45ae0b104fb332b3b5ec76e"
+    },
+    {
+      "path_workspace": "traj_workflow/deburring/ai_trim_curobo_latest/src/ai_trim/planning/collision/process_policy.py",
+      "size_bytes": 19370,
+      "sha256": "7d4113f46bc19a85ca5329ce30d43541982529423ccb558fc3669729f05a1e08"
+    },
+    {
+      "path_workspace": "traj_workflow/deburring/ai_trim_curobo_latest/src/ai_trim/planning/collision/robot_spheres.py",
+      "size_bytes": 41316,
+      "sha256": "218aef92b09e5392bbd385ff8136d21b62a49b825180451cd9e3373b952d220f"
+    },
+    {
+      "path_workspace": "traj_workflow/deburring/ai_trim_curobo_latest/src/ai_trim/planning/collision/self_collision.py",
+      "size_bytes": 26336,
+      "sha256": "3f5eab5404f055d4a7ce73848723d2091a5b44150ef58adca9c09341d91d95f2"
+    },
+    {
+      "path_workspace": "traj_workflow/deburring/ai_trim_curobo_latest/src/ai_trim/planning/collision/static_ik_rules.py",
+      "size_bytes": 11707,
+      "sha256": "856a1940fc70b771f7dfdd9b2f71fdc86b75d2c6d0013e3a6f2c2006495338ac"
+    },
+    {
+      "path_workspace": "traj_workflow/deburring/ai_trim_curobo_latest/src/ai_trim/planning/contact_transfers.py",
+      "size_bytes": 9664,
+      "sha256": "7c72b7a9aa5aedba621f7c8f0347b13ac78673fe8be9cd4fd8689d04be6cd88d"
+    },
+    {
+      "path_workspace": "traj_workflow/deburring/ai_trim_curobo_latest/src/ai_trim/planning/joint_blitstar.py",
+      "size_bytes": 37898,
+      "sha256": "fe90e2d310fcbad772341314e09155b1e8a9876e43d1ff4b4f6b44a3c7e5acb6"
+    },
+    {
+      "path_workspace": "traj_workflow/deburring/ai_trim_curobo_latest/src/ai_trim/planning/joint_connect.py",
+      "size_bytes": 7178,
+      "sha256": "24bf231bc795dd4b90899da2bed8bc2acf0f24ee5ab63fee45290351e8f428c0"
+    },
+    {
+      "path_workspace": "traj_workflow/deburring/ai_trim_curobo_latest/src/ai_trim/planning/path_planner.py",
+      "size_bytes": 1842,
+      "sha256": "06d0727e5a1ddaa5261d158b775a27f0a0a93af1bc62982453e3b0e63be1265e"
+    },
+    {
+      "path_workspace": "traj_workflow/deburring/ai_trim_curobo_latest/src/ai_trim/planning/radial_surface_astar_smooth_transfer.py",
+      "size_bytes": 50186,
+      "sha256": "a0778b8386c1e43a618c9eeddb65cfed3367ede9b7ef1955c8a934690c243340"
+    },
+    {
+      "path_workspace": "traj_workflow/deburring/ai_trim_curobo_latest/src/ai_trim/planning/radial_surface_cruise.py",
+      "size_bytes": 38067,
+      "sha256": "95c603efef3f46f8aa3ee2c771dcb92fdbd586185d267142cf728d1940e94abc"
+    },
+    {
+      "path_workspace": "traj_workflow/deburring/ai_trim_curobo_latest/src/ai_trim/planning/radial_surface_transfers.py",
+      "size_bytes": 13282,
+      "sha256": "780e7588ef6904e8488bb626a337ee4f825cf7eeff8b2b46e82cf56b58e15630"
+    },
+    {
+      "path_workspace": "traj_workflow/deburring/ai_trim_curobo_latest/src/ai_trim/planning/radial_surface_vectors.py",
+      "size_bytes": 1644,
+      "sha256": "d7d624cbd89f6d74c9f24699924e7f05f715a84ae24bcfdd75f368c6c802720d"
+    },
+    {
+      "path_workspace": "traj_workflow/deburring/ai_trim_curobo_latest/src/ai_trim/planning/search_budget.py",
+      "size_bytes": 1089,
+      "sha256": "ffc66ea0a4fc836b307a569d57cd57e64b3e0aa6530c07c9fd7e4790f30d5a04"
+    },
+    {
+      "path_workspace": "traj_workflow/deburring/ai_trim_curobo_latest/src/ai_trim/planning/trim_planner.py",
+      "size_bytes": 39774,
+      "sha256": "0f62bf2a19f722d87ac3b32f53e8eba82ad580a6833fd27cbcf3278a72903d7d"
+    },
+    {
+      "path_workspace": "traj_workflow/deburring/ai_trim_curobo_latest/src/ai_trim/reproducibility.py",
+      "size_bytes": 7078,
+      "sha256": "89815ce416b6c241dd38370c3c08898543f23ece6e7958b08b6baa24ca0ff6f8"
+    },
+    {
+      "path_workspace": "traj_workflow/deburring/ai_trim_curobo_latest/src/ai_trim/signal_grpc/__init__.py",
+      "size_bytes": 141,
+      "sha256": "b9ce55957a6ebb5335acd0b3eb9fac5f38c94babbb26a173458e12c57ef010c0"
+    },
+    {
+      "path_workspace": "traj_workflow/deburring/ai_trim_curobo_latest/src/ai_trim/signal_grpc/signal_pb2.py",
+      "size_bytes": 1426,
+      "sha256": "71716b0e80b435257995f74c76c7bbe30cc67a716014a5d3ad3e427a1c395611"
+    },
+    {
+      "path_workspace": "traj_workflow/deburring/ai_trim_curobo_latest/src/ai_trim/signal_grpc/signal_pb2_grpc.py",
+      "size_bytes": 3332,
+      "sha256": "294709109e15e3ee7f1e8a58b1f572451143e5bd491d0ac78ef0ee1b0bfb2d34"
+    },
+    {
+      "path_workspace": "traj_workflow/deburring/ai_trim_curobo_latest/src/ai_trim/target_ordering.py",
+      "size_bytes": 42078,
+      "sha256": "04c5012cbeade7c565c0a5094840e841ef6294dce1707eb35d12c327a61f13b5"
+    },
+    {
+      "path_workspace": "traj_workflow/deburring/ai_trim_curobo_latest/src/ai_trim/target_ordering_helpers.py",
+      "size_bytes": 27926,
+      "sha256": "2ff3eb65a5c8b207d045d62d9a530fbdf3416533a28862a2b8bf723a14e69101"
+    },
+    {
+      "path_workspace": "traj_workflow/deburring/ai_trim_curobo_latest/src/ai_trim/tools/__init__.py",
+      "size_bytes": 313,
+      "sha256": "5ac8fb33f480b5720a669d9373a7903ab721da2292a72ba5e6d9213ef435df77"
+    },
+    {
+      "path_workspace": "traj_workflow/deburring/ai_trim_curobo_latest/src/ai_trim/tools/audit_curobo_collision.py",
+      "size_bytes": 24052,
+      "sha256": "9100bc3e2f13a25bd3c4da84249ad2c46efea9fefd04094e59ac5da7e5aee23c"
+    },
+    {
+      "path_workspace": "traj_workflow/deburring/ai_trim_curobo_latest/src/ai_trim/tools/audit_self_collision.py",
+      "size_bytes": 3782,
+      "sha256": "359779a777e56081cd958f703223854bb06bfb624db304b6d813d41c068a19fe"
+    },
+    {
+      "path_workspace": "traj_workflow/deburring/ai_trim_curobo_latest/src/ai_trim/tools/calc_quat2mat.py",
+      "size_bytes": 10046,
+      "sha256": "1b9da9073229dd1ed287222a60f839bb2535c95c6ad9755c28b2d99d30da6497"
+    },
+    {
+      "path_workspace": "traj_workflow/deburring/ai_trim_curobo_latest/src/ai_trim/tools/capture_all.py",
+      "size_bytes": 3456,
+      "sha256": "c7021b4d2c7ad40435dea9725d86003452c2f1ad95e2a0573d986c746738e8e8"
+    },
+    {
+      "path_workspace": "traj_workflow/deburring/ai_trim_curobo_latest/src/ai_trim/tools/capture_png.py",
+      "size_bytes": 4168,
+      "sha256": "89c251e7a70e83663a2c7e7a624b8de164d21e06069ab03c48e4ad982c3ffc37"
+    },
+    {
+      "path_workspace": "traj_workflow/deburring/ai_trim_curobo_latest/src/ai_trim/tools/collect_label_data.py",
+      "size_bytes": 17630,
+      "sha256": "2cd88e69742d96efde43b3ae20db74d6d08cf6521fb0051130e430dbdcf78b6e"
+    },
+    {
+      "path_workspace": "traj_workflow/deburring/ai_trim_curobo_latest/src/ai_trim/tools/detect_cgb035_pose.py",
+      "size_bytes": 3413,
+      "sha256": "b9aacd000c2804f6528674181b774eaeda1f1edf8c9e4a50bb95a561e26f0496"
+    },
+    {
+      "path_workspace": "traj_workflow/deburring/ai_trim_curobo_latest/src/ai_trim/tools/evaluate_offline_planning.py",
+      "size_bytes": 1354,
+      "sha256": "dc385ad8fccbdaeb7f415409920366862cb28bc2544da7d0f537ff7a80ac023b"
+    },
+    {
+      "path_workspace": "traj_workflow/deburring/ai_trim_curobo_latest/src/ai_trim/tools/export_raw_pointdino_inputs.py",
+      "size_bytes": 5949,
+      "sha256": "171ef20488db4c8295846ce4a622472ad6e748849b1b52cf6a537c468d7cf105"
+    },
+    {
+      "path_workspace": "traj_workflow/deburring/ai_trim_curobo_latest/src/ai_trim/tools/export_trim_plan.py",
+      "size_bytes": 25536,
+      "sha256": "19bd47d75d5819ba11edb4cc36af02010232d3e85b9c8570ef27428eabcd4f0e"
+    },
+    {
+      "path_workspace": "traj_workflow/deburring/ai_trim_curobo_latest/src/ai_trim/tools/generate_collision_meshes.py",
+      "size_bytes": 22531,
+      "sha256": "3df299887e5dadbb758aa3ae36aeacc88651fe1ef9206126ec1eba5b05b9c6f1"
+    },
+    {
+      "path_workspace": "traj_workflow/deburring/ai_trim_curobo_latest/src/ai_trim/tools/generate_collision_spheres.py",
+      "size_bytes": 2266,
+      "sha256": "8456ade92f477437187eda4b8200ef4bedd9788f3904ddf7ad002a3e953fc409"
+    },
+    {
+      "path_workspace": "traj_workflow/deburring/ai_trim_curobo_latest/src/ai_trim/tools/measure_conveyor_motion.py",
+      "size_bytes": 39225,
+      "sha256": "45c15257485f10b9bf39e3c8197a7e64f38c9a9e20afd4c3158db2a597a6907f"
+    },
+    {
+      "path_workspace": "traj_workflow/deburring/ai_trim_curobo_latest/src/ai_trim/tools/predict_pointdino_image.py",
+      "size_bytes": 5797,
+      "sha256": "557a7507e811b33e2140da1ffb4d878a857f8e4f82c7a196267457f3d2c51805"
+    },
+    {
+      "path_workspace": "traj_workflow/deburring/ai_trim_curobo_latest/src/ai_trim/tools/prepare_collision_phases.py",
+      "size_bytes": 2862,
+      "sha256": "b2631014b6785ff74694017c770634ee3d4ca29371375bcd3e0a6723159476de"
+    },
+    {
+      "path_workspace": "traj_workflow/deburring/ai_trim_curobo_latest/src/ai_trim/tools/show_trim_execute.py",
+      "size_bytes": 8269,
+      "sha256": "d940886dc6f4c62f28198dc089b14f0fb61b3c39fedc3099fcde6ae1a9378347"
+    },
+    {
+      "path_workspace": "traj_workflow/deburring/ai_trim_curobo_latest/src/ai_trim/tools/show_trim_plan.py",
+      "size_bytes": 4007,
+      "sha256": "c773e2b3f684950d1429d3cb8941b0ff76750f7381c7e46323334e256419cbdb"
+    },
+    {
+      "path_workspace": "traj_workflow/deburring/ai_trim_curobo_latest/src/ai_trim/tools/simulate_all_raw.py",
+      "size_bytes": 5769,
+      "sha256": "e806e22224f3cc2ef510b899afa5192ef94555a74514e5e21331e34533e9a33b"
+    },
+    {
+      "path_workspace": "traj_workflow/deburring/ai_trim_curobo_latest/src/ai_trim/visualization/__init__.py",
+      "size_bytes": 1344,
+      "sha256": "2316db762bd27cc781f16d14e6afed8a8a5b39e9978610ddccb0aa10e47a573c"
+    },
+    {
+      "path_workspace": "traj_workflow/deburring/ai_trim_curobo_latest/src/ai_trim/visualization/raster.py",
+      "size_bytes": 8478,
+      "sha256": "198c7adf8862d1cc4ab7f4960a0d59840c8e5372acd8df8303790fa5a9d89dfa"
+    },
+    {
+      "path_workspace": "traj_workflow/deburring/ai_trim_curobo_latest/src/ai_trim/visualization/trim_plan.py",
+      "size_bytes": 39195,
+      "sha256": "3ed0a1922265ce372c4051aaad160a0d2f320e43d45bf0cea83338cceb9f2691"
+    },
+    {
+      "path_workspace": "traj_workflow/deburring/ai_trim_curobo_latest/src/ai_trim/visualization/trim_process.py",
+      "size_bytes": 35329,
+      "sha256": "f5ca63f096ac7a692157ac6a8ef0d0a14acc0d23dd87ab4ff9f486a89b8db9a8"
+    },
+    {
+      "path_workspace": "traj_workflow/deburring/ai_trim_curobo_latest/src/ai_trim/visualization/trim_process_animation.py",
+      "size_bytes": 5995,
+      "sha256": "d6d60e2a3bbc346da91fa9e157e7078007cdd5dff0029d7e6441818ea5ba3d31"
+    },
+    {
+      "path_workspace": "traj_workflow/deburring/ai_trim_curobo_latest/src/ai_trim/visualization/trim_process_robot.py",
+      "size_bytes": 33032,
+      "sha256": "4198c6b8db53bfcd522e7c0c5bdf5692311498ef047dca70af113c62478f3e7f"
+    },
+    {
+      "path_workspace": "traj_workflow/deburring/ai_trim_curobo_latest/src/ai_trim/visualization/trim_process_types.py",
+      "size_bytes": 2308,
+      "sha256": "275d74c1e29d2068a90a7c425826fb0f70600f105993b810c6582e59191e5929"
+    },
+    {
+      "path_workspace": "traj_workflow/deburring/ai_trim_curobo_latest/src/ai_trim/workflows/__init__.py",
+      "size_bytes": 3701,
+      "sha256": "d49a3edf18eb75500daaf41919af5a7e045142713fc9895eb5f06edc75f30e19"
+    },
+    {
+      "path_workspace": "traj_workflow/deburring/ai_trim_curobo_latest/src/ai_trim/workflows/artifact_core.py",
+      "size_bytes": 4494,
+      "sha256": "b1f2ebae880c1a4e614998e1a270f4f33cbdaffb5bebe5c08d0339bb4ed9c50c"
+    },
+    {
+      "path_workspace": "traj_workflow/deburring/ai_trim_curobo_latest/src/ai_trim/workflows/artifact_io.py",
+      "size_bytes": 6811,
+      "sha256": "be641da1af7a842e37b1b4f79c272ee6a39f851eb55892426345a988c8f3ce72"
+    },
+    {
+      "path_workspace": "traj_workflow/deburring/ai_trim_curobo_latest/src/ai_trim/workflows/artifact_loaders.py",
+      "size_bytes": 41989,
+      "sha256": "dcb4411149bd8d72c54b749cc49410895ee04fe790ce33e72d812d412fe2c644"
+    },
+    {
+      "path_workspace": "traj_workflow/deburring/ai_trim_curobo_latest/src/ai_trim/workflows/artifact_savers.py",
+      "size_bytes": 32251,
+      "sha256": "040ce6ecb90d55a21fb6d4daa7a6ea325979b9159d7ff613eee549c159913ccd"
+    },
+    {
+      "path_workspace": "traj_workflow/deburring/ai_trim_curobo_latest/src/ai_trim/workflows/artifact_types.py",
+      "size_bytes": 899,
+      "sha256": "0222b24edba7dbcc65f12646b64fc81bee4facc4f95bc8767bd595c2b515c7e7"
+    },
+    {
+      "path_workspace": "traj_workflow/deburring/ai_trim_curobo_latest/src/ai_trim/workflows/artifacts.py",
+      "size_bytes": 1855,
+      "sha256": "ce592056217bea5530f2124ca641957572a11863e96ff2a7297d784612bed6cb"
+    },
+    {
+      "path_workspace": "traj_workflow/deburring/ai_trim_curobo_latest/src/ai_trim/workflows/offline_planning.py",
+      "size_bytes": 7228,
+      "sha256": "1f0ce7e50726d1eebaad0cf297b7a1536d86f0bd13c7fcc0c678b609fe5caea2"
+    },
+    {
+      "path_workspace": "traj_workflow/deburring/ai_trim_curobo_latest/src/ai_trim/workflows/pipeline_execution.py",
+      "size_bytes": 25370,
+      "sha256": "7b5fda71ef7ac7030a06cd9ed66ccbf560282de7d21ba6d6915285342326cc67"
+    },
+    {
+      "path_workspace": "traj_workflow/deburring/ai_trim_curobo_latest/src/ai_trim/workflows/pipeline_planning.py",
+      "size_bytes": 39372,
+      "sha256": "cfb8f8f52bca475c18b232ed086fe3e6a60748c517cc25576677f0467fbf4675"
+    },
+    {
+      "path_workspace": "traj_workflow/deburring/ai_trim_curobo_latest/src/ai_trim/workflows/pipeline_planning_artifacts.py",
+      "size_bytes": 16957,
+      "sha256": "c48fd10e17964949c165c0e44a72bc20c46f7f11505d47d837673636be5c17cf"
+    },
+    {
+      "path_workspace": "traj_workflow/deburring/ai_trim_curobo_latest/src/ai_trim/workflows/pipeline_planning_source.py",
+      "size_bytes": 7071,
+      "sha256": "4750991b6f729b444a3f8fc7e0fb6a509192d612cde23d2106f92fd5e5e6bb7f"
+    },
+    {
+      "path_workspace": "traj_workflow/deburring/ai_trim_curobo_latest/src/ai_trim/workflows/post_perception_worker.py",
+      "size_bytes": 28950,
+      "sha256": "4ff6e2db194f410076f4c6ff62a4018bf84d13f77b91b601ba78e7a92dd6d722"
+    },
+    {
+      "path_workspace": "traj_workflow/deburring/ai_trim_curobo_latest/src/ai_trim/workflows/signal_client.py",
+      "size_bytes": 8380,
+      "sha256": "716eff0f769531e188e2970730d4aff534c0d360c8f9401a5dc357511e46e8e2"
+    },
+    {
+      "path_workspace": "traj_workflow/deburring/ai_trim_curobo_latest/src/ai_trim/workflows/trim_pipeline.py",
+      "size_bytes": 34022,
+      "sha256": "7eb006432370b43e7b773930bd58452961025c445cc3b18d2d73f391c64a5e03"
+    },
+    {
+      "path_workspace": "traj_workflow/deburring/ai_trim_curobo_latest/src/ai_trim/workflows/trim_pipeline_conveyor.py",
+      "size_bytes": 5639,
+      "sha256": "e83bb26a5eb9a7997aa60e39dc00102bab67c1ac46efe387f9b560e98849d30b"
+    },
+    {
+      "path_workspace": "traj_workflow/deburring/ai_trim_curobo_latest/src/ai_trim/workflows/trim_pipeline_produce.py",
+      "size_bytes": 17948,
+      "sha256": "52d97f4dc8f5974cd5932530024129ec8c2f345625148556def25fd309622b8f"
+    },
+    {
+      "path_workspace": "traj_workflow/deburring/ai_trim_curobo_latest/src/ai_trim/workflows/trim_pipeline_types.py",
+      "size_bytes": 952,
+      "sha256": "79245d17be2af0e9346e96962515a18aad8de4dae3e7a423d4f21fd553c38b91"
+    },
+    {
+      "path_workspace": "traj_workflow/deburring/ai_trim_curobo_latest/src/ai_trim/execution/jaka_a12_runtime/jaka/bindings.cpp",
+      "size_bytes": 10654,
+      "sha256": "df7308fcc1b40e1b4e9572b92461a711078a6ab8b807607d1bb456e593700dcf"
+    },
+    {
+      "path_workspace": "traj_workflow/deburring/ai_trim_curobo_latest/src/ai_trim/planning/collision/gjk.cpp",
+      "size_bytes": 4712,
+      "sha256": "ffefe1d309113c7920eb4dda159a2baa807c4255574feff41037e9cf6731ada0"
+    }
+  ]
+}

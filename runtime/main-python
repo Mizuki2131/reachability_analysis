@@ -1,0 +1,10 @@
+#!/usr/bin/env bash
+# 供离线报告和辅助模块显式选择同一个 Linux Python 环境。
+set -euo pipefail
+runtime_root="${DEBURRING_RE_RUNTIME_ROOT:-${XDG_DATA_HOME:-$HOME/.local/share}/deburring-re}"
+runtime_python="$runtime_root/venvs/main/bin/python"
+if [[ ! -x "$runtime_python" ]]; then
+  printf '%s\n' "缺少分析环境：$runtime_python；请执行 CODE/deburring_re/tools/setup_runtime.py" >&2
+  exit 78
+fi
+exec "$runtime_python" "$@"

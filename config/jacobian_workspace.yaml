@@ -1,0 +1,17 @@
+# 独立工作空间视图；不修改analysis.yaml及长搜索的源码身份。
+schema_version: 1
+analysis_config: config/analysis.yaml
+output_root: Output
+# Sobol采样数须为2的幂；在项目六轴实际限位内采样。
+sample_count: 262144
+batch_size: 2048
+random_seed: 20261111
+voxel_size_mm: 50.0
+# J=[Jv/L; Jw]，先用L消除平移与转动单位差异，再计算奇异值。
+characteristic_length_mm: 1000.0
+near_singular_ratio: 0.01
+rank_relative_tolerance: 0.000001
+# 颜色为固定的实际指标范围；>=0.25显示绿色，不对每张切片重新归一化。
+color_green_ratio: 0.25
+maximum_display_voxels: 100000
+feasibility_scope: joint_limits_and_full_tool_self_collision

@@ -1,0 +1,50 @@
+# 独立 deburring_re 场景；机械臂与场景使用 latest 当前配置。
+schema_version: 1
+scene_id: foam_20261106_163218_950113_camera_x_sweep
+capture_id: '20261106_163218_950113'
+capture_dir_workspace: traj_workflow/deburring/test_data/20261106_163218_950113/Output/raw/20261106_163218_950113
+# 由 tools/setup_runtime.py 从本地 Git 创建完整固定版本；原开发目录保持独立。
+planning_project_workspace: CODE/deburring_re/.cache/upstream/ai_trim_4359c37
+phi_wheel_workspace: traj_workflow/deburring/IK/phi_ik-0.1.0-cp312-cp312-linux_x86_64.whl
+translation_sweep:
+  frame_id: mecheye_camera
+  axis: x
+  expected_baseline_translation_mm:
+  - -40.806397181432
+  - -637.596993254812
+  - -4.527189901523
+  offsets_mm:
+  - -150
+  - -100
+  - -50
+  - 0
+  - 50
+  - 100
+  - 150
+base_placement:
+  mode: translation_only
+  reference_frame_id: scene_world
+  translation_axes:
+  - x
+  - y
+  - z
+  fixed_rotation_delta_matrix:
+  - - 1.0
+    - 0.0
+    - 0.0
+  - - 0.0
+    - 1.0
+    - 0.0
+  - - 0.0
+    - 0.0
+    - 1.0
+tool_dimensions:
+  base_length_mm: 98.8
+  tip_length_mm: 102.3
+  tip_angle_to_ee_positive_z_deg: 55.0
+  tip_azimuth_in_ee_xy_deg: 135.0
+  base_cylinder_diameter_mm: 64.0
+  tip_cylinder_diameter_mm: 52.0
+kinematic_identity: latest_project_urdf
+preview:
+  maximum_raw_points: 12000

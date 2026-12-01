@@ -1,0 +1,39 @@
+# JAKA A12 TrajP 执行配置，供 ai-trim-pipeline 的执行阶段使用。
+# schema 7使用JAKA EDG实时关节发送和反馈；执行后路径诊断由pipeline模式子配置开关控制。
+# schema_version 不兼容时拒绝；相对路径相对项目根目录，长度用 mm、配置角度用 deg。
+schema_version: 7
+
+# 规划和执行共同使用的 frame 契约；执行 workflow 可用 session 中固化的副本替换它。
+common_config_path: config/trim_common.yaml
+
+# 执行结果、日志和统计写入独立 session，不回写 Output/plan。
+output_root: Output/execute
+# 执行阶段按启动、发送、结果顺序同步写入产物。
+
+controller:
+  parameters:
+    # 仅用于执行阶段反馈轮询和到位判定，不参与规划轨迹生成。
+    feedback_poll_period_s: 0.05
+    # 保留的兼容周期字段；当前EDG在每条成功发送后立即读取反馈。
+    actual_joint_feedback_period_s: 0.008
+    feedback_completion_timeout_s: 2.0
+    feedback_joint_tolerance_deg: 0.115
+    feedback_position_tolerance_mm: 0.2
+    feedback_orientation_tolerance_deg: 1.146
+
+motion:
+  # 首尾边界使用原生关节 MoveJ；全局安全点到轨迹起点的直线、切削和进出刀路径
+  # 使用规划阶段生成的单条 TrajP。
+  move_j:
+    # 原生 MoveJ 的每关节最大速度和加速度，单位 deg/s、deg/s²。
+    velocity_deg_s: 150.0
+    acceleration_deg_s2: 100.0
+  # TrajP 只发送规划阶段生成的完整稠密关节点；执行阶段不重新稠密采样或重新参数化。
+  trajectory_options:
+    # EDG发送不使用SDK队列深度，按控制周期逐点发送；该值保留为公共TrajP选项兼容字段。
+    controller_queue_limit: 16
+    filter:
+      kind: none
+  command_timeout_s: 120.0
+  accept_unverified_virtual_feedback: true
+  accepted_virtual_fault_codes: [983064]

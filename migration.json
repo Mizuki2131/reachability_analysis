@@ -1,0 +1,555 @@
+{
+  "schema_version": 1,
+  "started_utc": "2026-11-13T11:13:36.453988+00:00",
+  "old_root": "/media/hzy/Windows/Users/11369/Desktop/Work/CODE/deburring",
+  "new_root": "/media/hzy/Windows/Users/11369/Desktop/Work/CODE/deburring_re",
+  "archive": "/media/hzy/Windows/Users/11369/Desktop/Work/CODE/deburring/Output/migration_to_deburring_re_20261113_111336",
+  "original_files": [
+    {
+      "path": ".gitignore",
+      "sha256": "83d2d233c519d10352bd11472e3e48aaa6272331fab5f674aaec216e2d8bcd4c"
+    },
+    {
+      "path": "config/analysis.yaml",
+      "sha256": "fac4480040630fce3e544dcde2ee1a295658d1de6080596859c6b69285a9ce30"
+    },
+    {
+      "path": "config/base_search_estimate.yaml",
+      "sha256": "7ca53d67e73d8a8d8f30f47576e13ec876021c108b0011dffcab6f45e2e10eca"
+    },
+    {
+      "path": "config/jacobian_workspace.yaml",
+      "sha256": "90a16b87ad6692e0e99f299d2599202201f6243e422c26368dc4f574a8ceab38"
+    },
+    {
+      "path": "config/jacobian_workspace_collision.yaml",
+      "sha256": "421d3febbe198eb0a803fb7b63d1a92058d2f4de19cc66fc0ef9e0960657325d"
+    },
+    {
+      "path": "config/quick_check.yaml",
+      "sha256": "d282388202ac47875266dff90be7ff016dbf65037d8c60d970f89c6d6b401684"
+    },
+    {
+      "path": "config/scene.yaml",
+      "sha256": "2e640760f7a853d7117d001cd176485e2251563bad58d6e0ca65421b49c67871"
+    },
+    {
+      "path": "config/seven_check.yaml",
+      "sha256": "08e41f1cfa40b711149674b15cb1c54830e7c07e049b339d80edcc6b1ef19ad7"
+    },
+    {
+      "path": "config/tool.yaml",
+      "sha256": "1aa3edabcfce7fd7c36de80a74d4fadb51dcc86215fce02e8b7c4d3849d4d829"
+    },
+    {
+      "path": "estimate_search_grid.py",
+      "sha256": "070ff7007351faba7bca99a34430515d19e3b0b6ece50c62d6f1e5a431546e88"
+    },
+    {
+      "path": "implementation_plan.md",
+      "sha256": "4c2eb086b390d261654607b2b09e5d4411e5392ae92446e4f34e148395c27a66"
+    },
+    {
+      "path": "jacobian_workspace.md",
+      "sha256": "bcda4261994483b62a2bd7cc81b027431ceb251eac53ff10846169c04185b03a"
+    },
+    {
+      "path": "jacobian_workspace.py",
+      "sha256": "1669798d607d2577decb060676ce259da1de3bf7a315d58b53df6311cee6e806"
+    },
+    {
+      "path": "jacobian_workspace_collision.md",
+      "sha256": "3c9c6ee9300abe7b8c087a2c8598f9a8a1ecae3f9927ece93ea2a670978ae53b"
+    },
+    {
+      "path": "jacobian_workspace_collision.py",
+      "sha256": "a14beb0ce8f7d08e1b8994214ea4df8f6bcd9c2fb09ff43698f820aace166c2c"
+    },
+    {
+      "path": "modularization_plan.md",
+      "sha256": "9ec885a60028458859cd5b17f4b8b9ae1b865a8cb35f70f4de15de1f2bf4dd6e"
+    },
+    {
+      "path": "modularization_validation.md",
+      "sha256": "e33d01d36e5633ab05132e4ad6736cd1de2575760b00c72c89a2ec65395506fc"
+    },
+    {
+      "path": "module_guide.md",
+      "sha256": "49fb4bd581f0729d1b4d6f66d192cb48b274a6d600455bb453a3f3bbd69a34dc"
+    },
+    {
+      "path": "phi_service/service.py",
+      "sha256": "97d051646cf0ea0e78dafa53fb9cc1c34e9585d0ea4f493f84026c36f7f16794"
+    },
+    {
+      "path": "planning_status_audit.md",
+      "sha256": "8274f387c5667cdb60895f6819e1d79db9bf1bfe1b6daccd446d3ab36b40dd93"
+    },
+    {
+      "path": "plot_baseline_partial_regions.py",
+      "sha256": "b9821250289f7a3d3045aa4912e2867bd1c20d2ee90dbfaa2f03123663b14769"
+    },
+    {
+      "path": "prepare_scene.py",
+      "sha256": "5ff113a94d8a268696a01dc2fac9182e8350bc395e8e55b71320d1f612da4507"
+    },
+    {
+      "path": "pyproject.toml",
+      "sha256": "57d13dc668102d46c7c4f1429c3ae76b529a4db680143b2853c9b16367ebcd6f"
+    },
+    {
+      "path": "README.md",
+      "sha256": "bcbfa721ed70215e98c65fbc28bd89741e94861520b69dc5c90d01642d3638ab"
+    },
+    {
+      "path": "scene_model.md",
+      "sha256": "30ef886cc4377f7a668c3a4c37248e5495082be1dae8cdb85b568f8afaa23e90"
+    },
+    {
+      "path": "src/deburring_reachability/base_search.py",
+      "sha256": "37c5bc2ce0bf801bf9e31cbae9801dcd4eddeacb03318d9ab284dc76a655fd2e"
+    },
+    {
+      "path": "src/deburring_reachability/cache.py",
+      "sha256": "a16eddc6b126652c6c6c551647a9022a04cfcec6f3199f7bfe85376d9cdcc39d"
+    },
+    {
+      "path": "src/deburring_reachability/candidate_audit.py",
+      "sha256": "46395a2843766a44e1a2b43e853c45d274351000e4679ed0350f44ba271e555d"
+    },
+    {
+      "path": "src/deburring_reachability/candidate_selection.py",
+      "sha256": "5d283bbc89f9605f71a3b307122b5f2cd218b1d896f45b61ac2f7dbd9ee6cbeb"
+    },
+    {
+      "path": "src/deburring_reachability/cli.py",
+      "sha256": "f2ce3b1f23c2f07c73bb024b678d8b6de21eb8d625ea15ba020fd93542e469f8"
+    },
+    {
+      "path": "src/deburring_reachability/configuration.py",
+      "sha256": "cb9526d1b4690eb73c55a2aca6e085a09cd31b4c9a834872c688337a9678c92d"
+    },
+    {
+      "path": "src/deburring_reachability/contracts.py",
+      "sha256": "d645cf1b91294c3a4f330a2221b3c30f606f3c603214e8832a773fe5a2124a61"
+    },
+    {
+      "path": "src/deburring_reachability/evaluation.py",
+      "sha256": "f690c5b21fa8c3f2dc49e767f2034b3337196b3c34fdad3e9da85ff287f981d9"
+    },
+    {
+      "path": "src/deburring_reachability/geometry_recovery.py",
+      "sha256": "81d9eed14cedca15ceb29bc837a562e9803f9dc661b935a363837dbd8538a750"
+    },
+    {
+      "path": "src/deburring_reachability/grid.py",
+      "sha256": "6a3cded18ad074e8e65e76f68dcc457f0e3d05e10db5b41f929ff26cc80f6d7a"
+    },
+    {
+      "path": "src/deburring_reachability/io.py",
+      "sha256": "cbfddc25eab12a75c558ee9e413ec03e79d124ef30adb4bf3cc318e7423eb5fb"
+    },
+    {
+      "path": "src/deburring_reachability/kinematics.py",
+      "sha256": "b318493454ec5b5e1799780733d271c3682c57689c74c0263596732dd412ef3a"
+    },
+    {
+      "path": "src/deburring_reachability/phi_bridge.py",
+      "sha256": "e877ed8fc387cf453a3f34067dad09001972dd6e1375c84c7fcda2688e651cf2"
+    },
+    {
+      "path": "src/deburring_reachability/phi_provider.py",
+      "sha256": "7ce5e78c17e8cc62df6db0cdecf15980936cbf6a9aed5f96d460307c904c6cb6"
+    },
+    {
+      "path": "src/deburring_reachability/replay.py",
+      "sha256": "411bfec88f104f714efe319eec162df42efa536d74b8c5cce2abd9c91fc4e7d2"
+    },
+    {
+      "path": "src/deburring_reachability/result_store.py",
+      "sha256": "36ec655d32441392ee3e8868f83d3e2dab7b5321045bb70f291f3471d749d12c"
+    },
+    {
+      "path": "src/deburring_reachability/rm4d_prefilter.py",
+      "sha256": "7c37706ea19459e34b951c6df0a778473ed0fef1de1347807806572a28664ef1"
+    },
+    {
+      "path": "src/deburring_reachability/scene.py",
+      "sha256": "dd490a4e1aed11d6594151b2f156eba2aa7db85581151c5faf7f484522e4ba22"
+    },
+    {
+      "path": "src/deburring_reachability/visualization.py",
+      "sha256": "d88401150ea3e3f9b4df47072d9f1b337e1d9d4d1ac573aed7ae35d09ee5ceea"
+    },
+    {
+      "path": "src/deburring_reachability/workflow.py",
+      "sha256": "a7e222f6c0d2a5160d1044af26ffb185a015981733de6ee56735893c94e0612a"
+    },
+    {
+      "path": "src/deburring_reachability/__init__.py",
+      "sha256": "272f337d5e5e5eabe0bdf01348877a9ee0b51e73d044f037de6c34cea0f2fdf4"
+    },
+    {
+      "path": "src/deburring_reachability/__main__.py",
+      "sha256": "019c9e3b8272592ff6b61843535165bb6028d41ac448348053d97396e3395c54"
+    },
+    {
+      "path": "src/deburring_reachability/adapters/kinematics.py",
+      "sha256": "4a1c8d6e8470a6f744d458a0c12e1c858b427a9d6c1a0aa8f0ff7b11be89d0bd"
+    },
+    {
+      "path": "src/deburring_reachability/adapters/__init__.py",
+      "sha256": "735a2402035611df60f4ced3a832d2188d15ec941c69ca24b3882e940c33da82"
+    },
+    {
+      "path": "src/deburring_reachability/adapters/phi/bridge.py",
+      "sha256": "466e40e3c67aabb4102403bf922de90cea0091424571e6aef953f64d16ff7033"
+    },
+    {
+      "path": "src/deburring_reachability/adapters/phi/provider.py",
+      "sha256": "1cb99e84e6c67df1dbb27809dcebccc6b7ba90945aa2e53fa5e95baac9ceb266"
+    },
+    {
+      "path": "src/deburring_reachability/adapters/phi/__init__.py",
+      "sha256": "735a2402035611df60f4ced3a832d2188d15ec941c69ca24b3882e940c33da82"
+    },
+    {
+      "path": "src/deburring_reachability/adapters/upstream/baseline.py",
+      "sha256": "2cd24afd31932e66077514a7f7431932e205ca1a62d30a51b46ba924ab671956"
+    },
+    {
+      "path": "src/deburring_reachability/adapters/upstream/candidate_audit.py",
+      "sha256": "9ee06a2fa7d1276a2f457817b29bd763947453c29cbe221115a9140c62a0ad16"
+    },
+    {
+      "path": "src/deburring_reachability/adapters/upstream/collision.py",
+      "sha256": "ce76269afe8ae9fb5bd7298e52c6ca8ab62bb6d3902f064dd1a73e080a37f408"
+    },
+    {
+      "path": "src/deburring_reachability/adapters/upstream/configuration.py",
+      "sha256": "e963f3f76f7231d22af14d717ac6d8ea48e7df33c342aab0dbb30e35d7b33a61"
+    },
+    {
+      "path": "src/deburring_reachability/adapters/upstream/failures.py",
+      "sha256": "3389e9b20ac62423fc46deb4a589ddce025ffe21535d649bff7b36f8752bc1f4"
+    },
+    {
+      "path": "src/deburring_reachability/adapters/upstream/geometry_recovery.py",
+      "sha256": "7b888d0efd75e0ba9a15c515161db2a55062cad6042a6ecb6147aa8f3062c50a"
+    },
+    {
+      "path": "src/deburring_reachability/adapters/upstream/poses.py",
+      "sha256": "315d2f8480df10a90803b098fd4080421d2efd6927f94aa49d0c9450b86e8496"
+    },
+    {
+      "path": "src/deburring_reachability/adapters/upstream/self_collision.py",
+      "sha256": "c5e89b9082803a17ceee61cbcd9ed415d2babd3d7a2cb242f12c8695d8229440"
+    },
+    {
+      "path": "src/deburring_reachability/adapters/upstream/trajectory.py",
+      "sha256": "3b465fc37c4510a2253435cc7e1eacc051817620d2ef2fec842ccf9a44c51c72"
+    },
+    {
+      "path": "src/deburring_reachability/adapters/upstream/visual_assets.py",
+      "sha256": "27098a93c91cb7594f3c822a9c137e16a00a6f305dea2bc145e6fa9906a0f697"
+    },
+    {
+      "path": "src/deburring_reachability/adapters/upstream/worker.py",
+      "sha256": "c24862f520f9df69785c613488e40e3e0f555f44f170411627e59f685761d0ff"
+    },
+    {
+      "path": "src/deburring_reachability/adapters/upstream/__init__.py",
+      "sha256": "a792230c70e99a492fad636ef7ed2811704622c98799cd331aae47ef8d3a0c90"
+    },
+    {
+      "path": "src/deburring_reachability/application/cli.py",
+      "sha256": "510ca497d1de66887dcdc861e5c10959af02b1d04bbadee4e71d9bc23ddb57ec"
+    },
+    {
+      "path": "src/deburring_reachability/application/refinement.py",
+      "sha256": "bc1159867cc32d672a2dcf279ca898381b1fc30e777988cfd4aa077a05839c02"
+    },
+    {
+      "path": "src/deburring_reachability/application/services.py",
+      "sha256": "057c96fd0da7bdee17a8d4b9c2e2a13944f61b2b1794541fdccf7056bdabf2b9"
+    },
+    {
+      "path": "src/deburring_reachability/application/workflow.py",
+      "sha256": "6744f6c9db47fa1f859388f18cb2a07ec3e8d800c47c8cd894014ab7d1328974"
+    },
+    {
+      "path": "src/deburring_reachability/application/__init__.py",
+      "sha256": "735a2402035611df60f4ced3a832d2188d15ec941c69ca24b3882e940c33da82"
+    },
+    {
+      "path": "src/deburring_reachability/infrastructure/budget.py",
+      "sha256": "bde3d3f5336ce4a9182ef448b24b54f5eae909866c1ae796b0fef04d1bd38268"
+    },
+    {
+      "path": "src/deburring_reachability/infrastructure/cache.py",
+      "sha256": "ffd6a8b035ee76deeac5a043c2ebb6c35d2b6e9de7cb044e4236cd965055a3fd"
+    },
+    {
+      "path": "src/deburring_reachability/infrastructure/identity.py",
+      "sha256": "5f15b95119f77fa2fbc8a1087de1eb8a3c45114ba44962fc263a048a0798f604"
+    },
+    {
+      "path": "src/deburring_reachability/infrastructure/io.py",
+      "sha256": "5bd2bbaadba02f120b3fe468603ced53365dd1e35e705526fc9ffeaf88927624"
+    },
+    {
+      "path": "src/deburring_reachability/infrastructure/pose_store.py",
+      "sha256": "57d90200ecdcf7e527eb56cce23c5fb3ac3647ae0318f793cc28a8cbdbb561c2"
+    },
+    {
+      "path": "src/deburring_reachability/infrastructure/result_store.py",
+      "sha256": "a5b439cc9c7a62ae8537b7b7573a378f1013532aae2a4b8032ce350e7c7a75ea"
+    },
+    {
+      "path": "src/deburring_reachability/infrastructure/tables.py",
+      "sha256": "425833971075fc253f429be002f27db084da94ac4f99ccbc733f37a4dfdf33b1"
+    },
+    {
+      "path": "src/deburring_reachability/infrastructure/__init__.py",
+      "sha256": "735a2402035611df60f4ced3a832d2188d15ec941c69ca24b3882e940c33da82"
+    },
+    {
+      "path": "src/deburring_reachability/preprocess/symmetry.py",
+      "sha256": "b5f543a235c1625b09a4d36117ba27337d8a77bc845d78bdcd558ca56b63830d"
+    },
+    {
+      "path": "src/deburring_reachability/preprocess/targets.py",
+      "sha256": "569e145a9fef923a7632e4c3c179139a38c6cc5855e3ad73b478a7797702313e"
+    },
+    {
+      "path": "src/deburring_reachability/preprocess/task.py",
+      "sha256": "7c897683f586623bae8e015edf97eb7e6c81154e936b59d32510b5df1a6a5eac"
+    },
+    {
+      "path": "src/deburring_reachability/preprocess/__init__.py",
+      "sha256": "735a2402035611df60f4ced3a832d2188d15ec941c69ca24b3882e940c33da82"
+    },
+    {
+      "path": "src/deburring_reachability/refinement/poses.py",
+      "sha256": "b8fc96859581987a1c4983ac4caac503ca438b99182483bb2f7d7579e44b8625"
+    },
+    {
+      "path": "src/deburring_reachability/refinement/relative.py",
+      "sha256": "4e460ea700ea8787c5209290dd7d9035d3c829a915e210c8e351e8be21b472c1"
+    },
+    {
+      "path": "src/deburring_reachability/refinement/__init__.py",
+      "sha256": "735a2402035611df60f4ced3a832d2188d15ec941c69ca24b3882e940c33da82"
+    },
+    {
+      "path": "src/deburring_reachability/reporting/export.py",
+      "sha256": "40b2603a82ce0c45d852d87b7647d2f0f02df9a1a6f93d781eb5610d27a01bf1"
+    },
+    {
+      "path": "src/deburring_reachability/reporting/figures.py",
+      "sha256": "d390ebfd6e031bd58e72d0cb7c14d091a75a99b16a538d970584d1d0677cdd69"
+    },
+    {
+      "path": "src/deburring_reachability/reporting/projection.py",
+      "sha256": "afae06b25dfc078668b5392cd37f34420fff244daa9f773630d9601f11adaf97"
+    },
+    {
+      "path": "src/deburring_reachability/reporting/replay.py",
+      "sha256": "cee634b9b199bf533535826c328353c523d6ddf0be44a461612cac0699b8f3d2"
+    },
+    {
+      "path": "src/deburring_reachability/reporting/summaries.py",
+      "sha256": "a7f735c5698b5d861f7e191a753e7496308e234c23d7f0218fea6e05480da6ff"
+    },
+    {
+      "path": "src/deburring_reachability/reporting/__init__.py",
+      "sha256": "735a2402035611df60f4ced3a832d2188d15ec941c69ca24b3882e940c33da82"
+    },
+    {
+      "path": "src/deburring_reachability/rm4d/artifacts.py",
+      "sha256": "6a18d353c609125a7710d09e3c0e49934b06e78b2e0c912190bfe2435b784eda"
+    },
+    {
+      "path": "src/deburring_reachability/rm4d/builder.py",
+      "sha256": "12b5268b8c64a01a3b8cbbac95f6e0b97ed95e9ac5a93f6a2c478759ebd274a4"
+    },
+    {
+      "path": "src/deburring_reachability/rm4d/coordinates.py",
+      "sha256": "507c3e8d28a9e2d87e41f59391adfbd39ff0db6dde49eb908cf4497cc925eaf4"
+    },
+    {
+      "path": "src/deburring_reachability/rm4d/queries.py",
+      "sha256": "a8b78bf0eeffe015b9f3bbae99c8b74fbf0d5e10458f220112f9e5a7e6e0ebd8"
+    },
+    {
+      "path": "src/deburring_reachability/rm4d/__init__.py",
+      "sha256": "3da9304a87d366c1b4909bec922bbb691a32b2b5cc3a183b0da285351be99cfe"
+    },
+    {
+      "path": "src/deburring_reachability/search/grid.py",
+      "sha256": "216661b53a3357e04077bb492b24bea095988e42f8bbe75af22470b5b19592e6"
+    },
+    {
+      "path": "src/deburring_reachability/search/policies.py",
+      "sha256": "4bebc29edd2ec004936e51cea2d9ca614e46e972207a7442e90328b47c15f560"
+    },
+    {
+      "path": "src/deburring_reachability/search/scheduler.py",
+      "sha256": "3a6f8640325a3798fdd3e550a2be9c7496f8bde637ce1de2d943ce07fb2d4d96"
+    },
+    {
+      "path": "src/deburring_reachability/search/windows.py",
+      "sha256": "d1cf2758ba9effb8c7139edfe24f10cad2007feb436d76c48a3e1bbd87716051"
+    },
+    {
+      "path": "src/deburring_reachability/search/__init__.py",
+      "sha256": "735a2402035611df60f4ced3a832d2188d15ec941c69ca24b3882e940c33da82"
+    },
+    {
+      "path": "src/deburring_reachability/upstream_adapter/baseline.py",
+      "sha256": "4da6fbac16c38a443e775d11853f34b04860bc0063d62b6ddc96fb39a360c468"
+    },
+    {
+      "path": "src/deburring_reachability/upstream_adapter/collision.py",
+      "sha256": "bcacc823058f24413d58f2f93a3158f2e20b6c784780393b6b1b967560232038"
+    },
+    {
+      "path": "src/deburring_reachability/upstream_adapter/self_collision.py",
+      "sha256": "5b0db5c206f2d178fc7b99ab3fd9ccd0429565f210c1f9a87f10207aa730b791"
+    },
+    {
+      "path": "src/deburring_reachability/upstream_adapter/trajectory.py",
+      "sha256": "2ecf80531095eefaf8e4f24baf9ba4f11296fa5d0541a4dfbf297b40d909df00"
+    },
+    {
+      "path": "src/deburring_reachability/upstream_adapter/worker.py",
+      "sha256": "0ed2501dc7ab096a9947a97abda618a14b69c93662ad5575e50fa9a381d21afe"
+    },
+    {
+      "path": "src/deburring_reachability/upstream_adapter/__init__.py",
+      "sha256": "20aa8f9d35062838d4fbe65e52bcfded8f8d88853e6d8a32e3190db488f14c2e"
+    },
+    {
+      "path": "src/deburring_reachability/validation/artifacts.py",
+      "sha256": "aff240da50cfd75cd5414062abe3de0933cffb24a852259325626dd12a42b3a3"
+    },
+    {
+      "path": "src/deburring_reachability/validation/outcomes.py",
+      "sha256": "452116278ed902a4640dfe0d2abe94936330b52c30a4ff0445e9a5171620f5e2"
+    },
+    {
+      "path": "src/deburring_reachability/validation/scene.py",
+      "sha256": "8b15b4e08740ff1f3fd27569afe98c2747b62ba55c3e1c037856735a140ee031"
+    },
+    {
+      "path": "src/deburring_reachability/validation/service.py",
+      "sha256": "ef45c29aabbff93efc1fcb3a6b39ab366b916426e077da40a4b6b2ab9e525739"
+    },
+    {
+      "path": "src/deburring_reachability/validation/__init__.py",
+      "sha256": "735a2402035611df60f4ced3a832d2188d15ec941c69ca24b3882e940c33da82"
+    },
+    {
+      "path": "src/deburring_reachability/viewer/index.html",
+      "sha256": "9b5377399c195686c24c2233b47e761516a1554ac6840a673892c6ec5e89f122"
+    },
+    {
+      "path": "src/deburring_reachability/viewer/viewer.js",
+      "sha256": "f3cf25e163e2d960affb656364283b6e074aff3233ba2d68bff581197a176342"
+    },
+    {
+      "path": "tests/test_modular_pipeline.py",
+      "sha256": "7262300883eff3678f316c78f3d63e68c0aba7dfceb68f52e23f3c5d7153e8c6"
+    },
+    {
+      "path": "upstream_adapter.md",
+      "sha256": "bdc00ffcc2fa75099bfdd62973849f08d832c2af70b990b9a75c49fcfba4b065"
+    },
+    {
+      "path": "workspace_collision_viewer/index.html",
+      "sha256": "033ca99c87948f4dd3c87f2dcb26dfc91b48f41ed4aebcf9f8b0f0d6c79f008b"
+    },
+    {
+      "path": "workspace_collision_viewer/workspace.js",
+      "sha256": "ae39efaabd421ef9f50b5bc9a8230f3c7f99cc70100a1b73606ec7e1a5c3cdb0"
+    },
+    {
+      "path": "workspace_shell.md",
+      "sha256": "7718b38c64846f2785d4888a196891ff5abf038d1fd2acbc4a77634465ff8775"
+    },
+    {
+      "path": "workspace_shell.py",
+      "sha256": "4915eee08bfcc2dc2904bea8986e531fbce0c99d1c5c00623220fcfe3d057d6f"
+    },
+    {
+      "path": "workspace_shell_viewer/index.html",
+      "sha256": "9a74bd90131eeb3aea00eb88936c1398f34ebc612d27e8963408fc067e125759"
+    },
+    {
+      "path": "workspace_shell_viewer/workspace.js",
+      "sha256": "a2dfa1f49401eb5da75d3b6cbfb3a3d2322a50560f40f2e4c6be49db61207ed2"
+    },
+    {
+      "path": "workspace_viewer/index.html",
+      "sha256": "41a3666da946834ce532ba92612a75e3933bb0de02649d5c9f6a9362b2a8502b"
+    },
+    {
+      "path": "workspace_viewer/workspace.js",
+      "sha256": "ad00fc837ccb022ce028b93c5f484f806d07a98555673d70d58bffe1fb6a362e"
+    }
+  ],
+  "old_data_preserved": [
+    "Output",
+    "model",
+    ".cache"
+  ],
+  "cleanup_completed": true,
+  "cleaned_utc": "2026-11-13T11:21:32.815562+00:00",
+  "removed_legacy_entries": [
+    "config",
+    "estimate_search_grid.py",
+    "implementation_plan.md",
+    "jacobian_workspace.md",
+    "jacobian_workspace.py",
+    "jacobian_workspace_collision.md",
+    "jacobian_workspace_collision.py",
+    "modularization_plan.md",
+    "modularization_validation.md",
+    "module_guide.md",
+    "phi_service",
+    "planning_status_audit.md",
+    "plot_baseline_partial_regions.py",
+    "prepare_scene.py",
+    "pyproject.toml",
+    "scene_model.md",
+    "src",
+    "tests",
+    "upstream_adapter.md",
+    "workspace_collision_viewer",
+    "workspace_shell.md",
+    "workspace_shell.py",
+    "workspace_shell_viewer",
+    "workspace_viewer"
+  ],
+  "new_package": "deburring_re",
+  "new_distribution": "deburring-re",
+  "old_distribution_uninstalled": true,
+  "module_moves": {
+    "src/deburring_reachability/ (分层实现)": "src/deburring_re/",
+    "旧平面模块/upstream_adapter 兼容转发层": "删除，使用新包规范导入",
+    "prepare_scene.py": "src/deburring_re/preprocess/snapshot.py",
+    "estimate_search_grid.py": "src/deburring_re/search/estimate.py",
+    "jacobian_workspace.py": "src/deburring_re/workspace/jacobian.py",
+    "jacobian_workspace_collision.py": "src/deburring_re/workspace/collision.py",
+    "workspace_shell.py": "src/deburring_re/workspace/shell.py",
+    "plot_baseline_partial_regions.py": "src/deburring_re/reporting/partial_regions.py",
+    "workspace*_viewer/": "src/deburring_re/workspace/workspace*_viewer/",
+    "config/": "config/",
+    "phi_service/": "phi_service/",
+    "tests/": "tests/",
+    "设计与模块文档": "docs/",
+    "历史实现和结果说明": "docs/archive/"
+  },
+  "validation": "Output/migration_validation/validation.json",
+  "validation_status": "passed"
+}

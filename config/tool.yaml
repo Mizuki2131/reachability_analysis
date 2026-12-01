@@ -1,0 +1,11 @@
+# 场景工具配置，由 prepare_scene.py 根据 config/scene.yaml 生成。
+# 沿 robot_ee +Z 延伸 98.8 mm；第二段 102.3 mm，倾角 55°、方位 135°。
+# 两个向量都在 robot_ee 表达；安装矩阵由原项目 ToolGeometry 推导。
+schema_version: 1
+length_unit: mm
+mounting_frame_id: robot_ee
+tool_frame_id: tool
+base_to_bend_vector_mm: [0.0, 0.0, 98.8]
+bend_to_tip_vector_mm: [-59.255020854238, 59.255020854238, 58.676869438712]
+base_cylinder_diameter_mm: 64.0
+tip_cylinder_diameter_mm: 52.0

@@ -1,0 +1,14 @@
+# 迁移验证的小型样本，正式分析使用 jacobian_workspace.yaml。
+schema_version: 1
+analysis_config: config/analysis.yaml
+output_root: Output
+sample_count: 512
+batch_size: 128
+random_seed: 20261111
+voxel_size_mm: 50.0
+characteristic_length_mm: 1000.0
+near_singular_ratio: 0.01
+rank_relative_tolerance: 1.0e-06
+color_green_ratio: 0.25
+maximum_display_voxels: 100000
+feasibility_scope: joint_limits_and_full_tool_self_collision
